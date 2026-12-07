@@ -373,6 +373,8 @@ picture { display: block; }
     .historia__foto { top: 2.75rem; }  /* logo abaixo do menu fixo do celular */
   }
   @media (max-width: 48rem) and (max-height: 46rem) {
-    .historia__foto img { height: 30vh; height: 30svh; }  /* celular baixo: sobra espaço para o parágrafo inteiro */
+    /* celular baixo: sobra espaço para o parágrafo inteiro. A legenda repete o alt; sai da tela, não do HTML */
+    .historia__foto img { height: 27vh; height: 27svh; }
+    .historia__foto figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
 }
