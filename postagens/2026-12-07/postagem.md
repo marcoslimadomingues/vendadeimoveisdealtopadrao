@@ -8,7 +8,7 @@ O preço médio do m² na Beira-Mar chegou a R$ 27.283 em outubro, contra R$ 12.
 
 Destaques da semana:
 • Meireles: anunciado o Tonino Lamborghini Business Studios, com cerca de 104 m.
-• Aldeota: a Idibra apresentou o Empire Tibúrcio, de 106,86 m, ainda em aprovação.
-• Vendas em Fortaleza e Região Metropolitana somaram R$ 1,55 bilhão em outubro.
+• Apartamento em Aquiraz tem m² de R$ 11.827.
+• O preço de venda anunciado em Fortaleza subiu 0,38% em novembro, no FipeZAP.
 
 A edição completa, com a fonte de cada número, está no nosso site.

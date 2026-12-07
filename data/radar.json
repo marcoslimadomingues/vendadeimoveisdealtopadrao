@@ -586,11 +586,163 @@
     }
   },
   {
+    "slug": "2026-11-16",
+    "publicado": "2026-11-16",
+    "incluido_em": "2026-12-07",
+    "atualizado": "2026-12-07",
+    "periodo": "6 a 16 de novembro de 2026",
+    "titulo": "Moura Dubeux lança R$ 567 milhões em Fortaleza no 3º trimestre, e Múltipla anuncia prédio empresarial",
+    "resumo": "Os três lançamentos da Moura Dubeux em Fortaleza entre julho e setembro somaram R$ 567 milhões, 37% do que a companhia lançou no trimestre, segundo a empresa. A Múltipla Incorporações anunciou um edifício empresarial na Avenida Santos Dumont, em parceria com o escritório Aflalo/Gasperini.",
+    "mercado": [
+      {
+        "fato": "Lançamentos da Moura Dubeux em Fortaleza no 3º trimestre, segundo a empresa",
+        "numero": "Vert Macêdo (Aldeota) R$ 337 milhões · Mood Guararapes I R$ 145 milhões · Mood Boulevard I R$ 85 milhões, em VGV líquido",
+        "fonte": "portalin-2026-11-11"
+      },
+      {
+        "fato": "Parte de Fortaleza no que a companhia lançou no trimestre, segundo a empresa",
+        "numero": "R$ 567 milhões de R$ 1,55 bilhão (37%)",
+        "fonte": "portalin-2026-11-11"
+      },
+      {
+        "fato": "Vendas brutas da companhia no Ceará, segundo a empresa",
+        "numero": "R$ 190 milhões no 3º trimestre · R$ 664,7 milhões de janeiro a setembro",
+        "fonte": "portalin-2026-11-11"
+      }
+    ],
+    "lancamentos": [
+      {
+        "nome": "Edifício empresarial da Múltipla (nome não divulgado)",
+        "incorporadora": "Múltipla Incorporações",
+        "local": "Avenida Santos Dumont, na altura da Avenida Desembargador Moreira",
+        "tipo": "Edifício empresarial",
+        "descricao": "Projeto do escritório Aflalo/Gasperini, o primeiro dele no Nordeste, segundo a incorporadora.",
+        "status": "Parceria anunciada em 6 de novembro. Preço, altura e prazo não divulgados.",
+        "fonte": "portalin-2026-11-06"
+      }
+    ],
+    "fontes": {
+      "portalin-2026-11-11": {
+        "veiculo": "Portal IN",
+        "titulo": "Moura Dubeux supera em nove meses o lucro de 2025 e tem no Ceará sua maior praça de lançamentos",
+        "publicado": "2026-11-11",
+        "dados": "balanço do 3º trimestre e teleconferência da companhia",
+        "url": "https://www.portalin.com.br/business/moura-dubeux-supera-em-nove-meses-o-lucro-de-2025-e-tem-no-ceara-sua-maior-praca-de-lancamentos/"
+      },
+      "portalin-2026-11-06": {
+        "veiculo": "Portal IN",
+        "titulo": "Múltipla Incorporações firma parceria com Aflalo/Gasperini para novo edifício empresarial em Fortaleza",
+        "publicado": "2026-11-06",
+        "dados": "conteúdo patrocinado (publipost)",
+        "url": "https://www.portalin.com.br/news/multipla-incorporacoes-firma-parceria-com-aflalo-gasperini-para-novo-edificio-empresarial-em-fortaleza/"
+      }
+    }
+  },
+  {
+    "slug": "2026-11-23",
+    "publicado": "2026-11-23",
+    "incluido_em": "2026-12-07",
+    "atualizado": "2026-12-07",
+    "periodo": "13 a 23 de novembro de 2026",
+    "titulo": "Joaquim Távora e Praia do Futuro ficam entre os sete bairros que mais valorizaram em 12 meses no FipeZAP",
+    "resumo": "No levantamento FipeZAP de 12 meses até outubro, o preço de venda anunciado subiu 30% no Joaquim Távora e 21,7% na Praia do Futuro. Fortaleza acumulou 10,45%, contra 5,44% do índice nacional. A Prefeitura abriu em 13 de novembro a consulta pública da nova Lei de Uso e Ocupação do Solo.",
+    "nota_mercado": "O FipeZAP mede o preço anunciado, em sua maior parte de imóveis usados, e compara os dez bairros mais representativos de cada capital. Não é preço de venda fechada. Sobre o eixo Meireles/Beira-Mar, veja o pilar <a href=\"/milha-de-ouro-fortaleza/\">Milha de ouro de Fortaleza</a>.",
+    "mercado": [
+      {
+        "fato": "Bairros de Fortaleza entre os que mais valorizaram em 12 meses, até outubro (FipeZAP)",
+        "numero": "Joaquim Távora +30% (4º) · Praia do Futuro +21,7% (7º)",
+        "fonte": "dn-2026-11-23"
+      },
+      {
+        "fato": "Preço de venda em 12 meses, até outubro (FipeZAP)",
+        "numero": "Fortaleza +10,45% · Aracaju +11,57% · índice nacional +5,44%",
+        "fonte": "dn-2026-11-23"
+      },
+      {
+        "fato": "Consulta pública da nova Lei de Uso e Ocupação do Solo de Fortaleza",
+        "numero": "Aberta em 13/11 · formulário até 23/11 · reuniões técnicas de 23 a 25/11",
+        "fonte": "opovo-2026-11-14"
+      }
+    ],
+    "lancamentos": [],
+    "fontes": {
+      "dn-2026-11-23": {
+        "veiculo": "Diário do Nordeste",
+        "titulo": "Nordeste tem 11 dos 20 bairros que mais valorizaram no Brasil em 2026; veja ranking",
+        "publicado": "2026-11-23",
+        "dados": "coluna de Victor Ximenes com o Índice FipeZAP, 12 meses até outubro de 2026",
+        "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/victor-ximenes/nordeste-tem-11-dos-20-bairros-que-mais-valorizaram-no-brasil-em-2026-veja-ranking-1.3807004"
+      },
+      "opovo-2026-11-14": {
+        "veiculo": "O Povo",
+        "titulo": "População poderá contribuir com elaboração da nova Lei de Uso e Ocupação do Solo de Fortaleza",
+        "publicado": "2026-11-14",
+        "url": "https://mais.opovo.com.br/jornal/politica/2026/11/14/populacao-podera-contribuir-com-elaboracao-da-nova-lei-de-uso-e-ocupacao-do-solo-de-fortaleza.html"
+      }
+    }
+  },
+  {
+    "slug": "2026-11-30",
+    "publicado": "2026-11-30",
+    "incluido_em": "2026-12-07",
+    "atualizado": "2026-12-07",
+    "periodo": "24 a 30 de novembro de 2026",
+    "titulo": "Vendas de imóveis em Fortaleza e região somam R$ 1,55 bilhão em outubro, e Idibra apresenta o Empire Tibúrcio",
+    "resumo": "Segundo a pesquisa do Sinduscon-CE, as vendas em Fortaleza e Região Metropolitana somaram R$ 1,55 bilhão em outubro, 184,5% acima de outubro de 2025. De janeiro a outubro foram R$ 8,63 bilhões. Na Aldeota, a Idibra apresentou o Empire Tibúrcio, torre de 106,86 m ainda em aprovação.",
+    "mercado": [
+      {
+        "fato": "Vendas de imóveis em Fortaleza e Região Metropolitana em outubro, todos os padrões",
+        "numero": "R$ 1,55 bilhão (+184,5% sobre outubro de 2025) · 2.188 unidades (+129,6%) · Fortaleza: R$ 1,27 bilhão",
+        "fonte": "jcce-2026-11-25"
+      },
+      {
+        "fato": "Vendas em Fortaleza e Região Metropolitana de janeiro a outubro, todos os padrões",
+        "numero": "R$ 8,63 bilhões (R$ 6,83 bilhões em 2025) · 15.307 unidades (+15,4%)",
+        "fonte": "construa-2026-11-26"
+      }
+    ],
+    "lancamentos": [
+      {
+        "nome": "Empire Tibúrcio",
+        "incorporadora": "Idibra Participações",
+        "local": "Rua Tibúrcio Cavalcante, 1040, Aldeota",
+        "bairro": "aldeota",
+        "tipo": "Torre residencial",
+        "descricao": "36 andares, 106,86 m, 108 apartamentos e 118 vagas, em estilo Art Déco, com VGV de R$ 155 milhões. A matéria traz duas faixas de metragem diferentes, por isso elas não são informadas aqui.",
+        "status": "Em aprovação na Prefeitura e em registro de incorporação; obras previstas para o 2º semestre de 2027. Preço não divulgado.",
+        "fonte": "dn-2026-11-28"
+      }
+    ],
+    "fontes": {
+      "jcce-2026-11-25": {
+        "veiculo": "Jornal do Comércio do Ceará",
+        "titulo": "Mercado imobiliário de Fortaleza e Região Metropolitana movimenta R$ 1,55 bilhão em outubro",
+        "publicado": "2026-11-25",
+        "dados": "Pesquisa do Mercado Imobiliário do Sinduscon-CE, outubro de 2026",
+        "url": "https://jcce.com.br/mercado-imobiliario-de-fortaleza-e-regiao-metropolitana-movimenta-r-155-bilhao-em-outubro/"
+      },
+      "construa-2026-11-26": {
+        "veiculo": "Revista Construa",
+        "titulo": "Vendas de imóveis em Fortaleza e região somam R$ 1,55 bilhão",
+        "publicado": "2026-11-26",
+        "dados": "Sinduscon-CE, janeiro a outubro de 2026, com unidades habitacionais e comerciais",
+        "url": "https://revistaconstrua.com.br/imoveis/vendas-de-imoveis-fortaleza-regiao-metropolitana-outubro-2026/"
+      },
+      "dn-2026-11-28": {
+        "veiculo": "Diário do Nordeste",
+        "titulo": "Aldeota terá novo superprédio de R$ 155 milhões e 107 metros de altura",
+        "publicado": "2026-11-28",
+        "dados": "informações da incorporadora",
+        "url": "https://diariodonordeste.verdesmares.com.br/negocios/aldeota-tera-novo-superpredio-de-r-155-milhoes-e-107-metros-de-altura-veja-fotos-1.3806723"
+      }
+    }
+  },
+  {
     "slug": "2026-12-07",
     "publicado": "2026-12-07",
-    "periodo": "10 de novembro a 7 de dezembro de 2026",
-    "titulo": "Beira-Mar tem m² de R$ 27.283 em outubro, e Meireles e Aldeota ganham projetos de torres acima de 100 m",
-    "resumo": "A pesquisa do Sinduscon-CE de outubro aponta preço médio de R$ 27.283 por m² na Beira-Mar, contra R$ 12.461 na média de Fortaleza. No mesmo mês, as vendas em Fortaleza e Região Metropolitana somaram R$ 1,55 bilhão. No Meireles, foi anunciado o Tonino Lamborghini Business Studios, com cerca de 104 m; na Aldeota, a Idibra apresentou o Empire Tibúrcio, com 106,86 m.",
+    "periodo": "26 de novembro a 7 de dezembro de 2026",
+    "titulo": "Beira-Mar tem m² de R$ 27.283 em outubro, e Meireles terá studios com a marca Tonino Lamborghini",
+    "resumo": "A pesquisa do Sinduscon-CE de outubro aponta preço médio de R$ 27.283 por m² na Beira-Mar, contra R$ 12.461 na média de Fortaleza. No Índice FipeZAP de novembro, o preço de venda anunciado em Fortaleza subiu 0,38%. No Meireles, foi anunciado o Tonino Lamborghini Business Studios, com cerca de 104 m.",
     "nota_mercado": "O m² do Sinduscon-CE é o preço de tabela dos apartamentos ainda à venda, sem coberturas, duplex e gardens; não é preço de venda fechada. O FipeZAP mede o preço anunciado na cidade inteira. Sobre o eixo Meireles/Beira-Mar, veja o pilar <a href=\"/milha-de-ouro-fortaleza/\">Milha de ouro de Fortaleza</a>.",
     "mercado": [
       {
@@ -607,16 +759,6 @@
         "fato": "Participação da Beira-Mar em outubro, em unidades",
         "numero": "371 das 1.117 lançadas em Fortaleza · 280 vendidas",
         "fonte": "dn-2026-11-27"
-      },
-      {
-        "fato": "Vendas de imóveis em Fortaleza e Região Metropolitana em outubro, todos os padrões",
-        "numero": "R$ 1,55 bilhão (+184,5% sobre outubro de 2025) · 2.188 unidades (+129,6%) · Fortaleza: R$ 1,27 bilhão",
-        "fonte": "jcce-2026-11-25"
-      },
-      {
-        "fato": "Vendas em Fortaleza e Região Metropolitana de janeiro a outubro, todos os padrões",
-        "numero": "R$ 8,63 bilhões (R$ 6,83 bilhões em 2025) · 15.307 unidades (+15,4%)",
-        "fonte": "construa-2026-11-26"
       },
       {
         "fato": "Preço do m² em Aquiraz em outubro (Sinduscon-CE)",
@@ -645,16 +787,6 @@
           "portalin-2026-11-27",
           "gcmais-2026-11-26"
         ]
-      },
-      {
-        "nome": "Empire Tibúrcio",
-        "incorporadora": "Idibra Participações",
-        "local": "Rua Tibúrcio Cavalcante, 1040, Aldeota",
-        "bairro": "aldeota",
-        "tipo": "Torre residencial",
-        "descricao": "36 andares, 106,86 m, 108 apartamentos e 118 vagas, em estilo Art Déco, com VGV de R$ 155 milhões. A matéria traz duas faixas de metragem diferentes, por isso elas não são informadas aqui.",
-        "status": "Em aprovação na Prefeitura e em registro de incorporação; obras previstas para o 2º semestre de 2027. Preço não divulgado.",
-        "fonte": "dn-2026-11-28"
       }
     ],
     "fontes": {
@@ -664,20 +796,6 @@
         "publicado": "2026-11-27",
         "dados": "coluna de Victor Ximenes com a pesquisa do Sinduscon-CE de outubro de 2026",
         "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/victor-ximenes/preco-medio-do-m-na-beira-mar-em-fortaleza-passa-de-r-27-mil-veja-ranking-de-bairros-1.3808325"
-      },
-      "jcce-2026-11-25": {
-        "veiculo": "Jornal do Comércio do Ceará",
-        "titulo": "Mercado imobiliário de Fortaleza e Região Metropolitana movimenta R$ 1,55 bilhão em outubro",
-        "publicado": "2026-11-25",
-        "dados": "Pesquisa do Mercado Imobiliário do Sinduscon-CE, outubro de 2026",
-        "url": "https://jcce.com.br/mercado-imobiliario-de-fortaleza-e-regiao-metropolitana-movimenta-r-155-bilhao-em-outubro/"
-      },
-      "construa-2026-11-26": {
-        "veiculo": "Revista Construa",
-        "titulo": "Vendas de imóveis em Fortaleza e região somam R$ 1,55 bilhão",
-        "publicado": "2026-11-26",
-        "dados": "Sinduscon-CE, janeiro a outubro de 2026, com unidades habitacionais e comerciais",
-        "url": "https://revistaconstrua.com.br/imoveis/vendas-de-imoveis-fortaleza-regiao-metropolitana-outubro-2026/"
       },
       "dn-2026-11-30": {
         "veiculo": "Diário do Nordeste",
@@ -713,13 +831,6 @@
         "publicado": "2026-11-26",
         "dados": "declarações das incorporadoras",
         "url": "https://gcmais.com.br/noticias/2026/11/26/fortaleza-vai-receber-empreendimento-assinado-pela-marca-tonino-lamborghini-com-104-metros-de-altura"
-      },
-      "dn-2026-11-28": {
-        "veiculo": "Diário do Nordeste",
-        "titulo": "Aldeota terá novo superprédio de R$ 155 milhões e 107 metros de altura",
-        "publicado": "2026-11-28",
-        "dados": "informações da incorporadora",
-        "url": "https://diariodonordeste.verdesmares.com.br/negocios/aldeota-tera-novo-superpredio-de-r-155-milhoes-e-107-metros-de-altura-veja-fotos-1.3806723"
       }
     }
   }

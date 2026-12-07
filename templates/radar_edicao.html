@@ -7,7 +7,7 @@
   <header class="cabecalho-pagina">
     <p class="card__tipo">Radar de lançamentos · fatos de {{ e.periodo }}</p>
     <h1 id="titulo-edicao">{{ e.titulo }}</h1>
-    <p class="meta">Por <a href="/sobre/" rel="author">{{ site.nome }}</a> ({{ site.creci }}) · edição de <time datetime="{{ e.publicado }}">{{ e.publicado|data_extenso }}</time></p>
+    <p class="meta">Por <a href="/sobre/" rel="author">{{ site.nome }}</a> ({{ site.creci }}) · edição de <time datetime="{{ e.publicado }}">{{ e.publicado|data_extenso }}</time>{% if e.incluido_em %} · incluída no site em <time datetime="{{ e.incluido_em }}">{{ e.incluido_em|data_extenso }}</time>{% endif %}</p>
   </header>
 
   <section class="resumo" aria-labelledby="resumo-semana">

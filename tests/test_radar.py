@@ -70,7 +70,8 @@ def test_edicao_cita_fonte_de_cada_fato_e_nao_vaza_estrategia_interna(tmp_path):
         for termo in INTERNO:
             assert termo not in corpo, termo
         artigo = next(n for n in grafo(html) if n["@type"] == "NewsArticle")
-        assert artigo["datePublished"] == e["publicado"]
+        # edição incluída depois declara a data real em que entrou no site
+        assert artigo["datePublished"] == e.get("incluido_em", e["publicado"])
         assert {c["url"] for c in artigo["citation"]} == {f["url"] for f in e["fontes_lista"]}
         assert artigo["author"] == artigo["publisher"]  # autoria da empresa, sem pessoa
 

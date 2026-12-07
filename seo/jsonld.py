@@ -383,7 +383,7 @@ class Graph:
             "headline": e["titulo"][:110],
             "description": e["resumo"],
             "image": [self.url(e["imagem"])],
-            "datePublished": e["publicado"],
+            "datePublished": e.get("incluido_em", e["publicado"]),
             "dateModified": e.get("atualizado", e["publicado"]),
             "author": self.org,
             "publisher": self.org,
@@ -398,7 +398,7 @@ class Graph:
                          for f in e["fontes_lista"]],
         }
         pagina = self.pagina("WebPage", path, titulo, e["resumo"], crumbs, mainEntity=self.ref(path, "artigo"),
-                             datePublished=e["publicado"])
+                             datePublished=e.get("incluido_em", e["publicado"]))
         return self.render(pagina, self.trilha(path, crumbs), artigo,
                            *(self.lugar(self.repo.bairros[s]) for s in bairros))
 
