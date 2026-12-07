@@ -1,0 +1,25 @@
+{
+  "tipo": "blocos",
+  "titulo": "Fortaleza em outubro",
+  "subtitulo": "Preço médio do m² segundo o Sinduscon-CE",
+  "blocos": [
+    {
+      "rotulo": "Beira-Mar",
+      "valor": "R$ 27.283",
+      "unidade": "por m²",
+      "atendido": true
+    },
+    {
+      "rotulo": "Meireles",
+      "valor": "R$ 21.828",
+      "unidade": "por m²",
+      "atendido": true
+    },
+    {
+      "rotulo": "Média de Fortaleza",
+      "valor": "R$ 12.461",
+      "unidade": "por m²"
+    }
+  ],
+  "fonte": "Fonte: pesquisa do Sinduscon-CE de outubro de 2026, em coluna do Diário do Nordeste (27/11/2026)."
+}

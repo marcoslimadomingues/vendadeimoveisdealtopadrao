@@ -584,5 +584,143 @@
         "url": "https://bpmoney.com.br/educacao-financeira/preco-imoveis-sobe-048-outubro-cidades-mais-caras-fipezap/"
       }
     }
+  },
+  {
+    "slug": "2026-12-07",
+    "publicado": "2026-12-07",
+    "periodo": "10 de novembro a 7 de dezembro de 2026",
+    "titulo": "Beira-Mar tem m² de R$ 27.283 em outubro, e Meireles e Aldeota ganham projetos de torres acima de 100 m",
+    "resumo": "A pesquisa do Sinduscon-CE de outubro aponta preço médio de R$ 27.283 por m² na Beira-Mar, contra R$ 12.461 na média de Fortaleza. No mesmo mês, as vendas em Fortaleza e Região Metropolitana somaram R$ 1,55 bilhão. No Meireles, foi anunciado o Tonino Lamborghini Business Studios, com cerca de 104 m; na Aldeota, a Idibra apresentou o Empire Tibúrcio, com 106,86 m.",
+    "nota_mercado": "O m² do Sinduscon-CE é o preço de tabela dos apartamentos ainda à venda, sem coberturas, duplex e gardens; não é preço de venda fechada. O FipeZAP mede o preço anunciado na cidade inteira. Sobre o eixo Meireles/Beira-Mar, veja o pilar <a href=\"/milha-de-ouro-fortaleza/\">Milha de ouro de Fortaleza</a>.",
+    "mercado": [
+      {
+        "fato": "Preço médio do m² na Beira-Mar em outubro (Sinduscon-CE)",
+        "numero": "R$ 27.283 · média de Fortaleza: R$ 12.461",
+        "fonte": "dn-2026-11-27"
+      },
+      {
+        "fato": "Preço médio do m² por bairro em outubro (Sinduscon-CE)",
+        "numero": "Meireles R$ 21.828 · Mucuripe R$ 20.902 · Aldeota R$ 17.112 · Cocó R$ 14.163",
+        "fonte": "dn-2026-11-27"
+      },
+      {
+        "fato": "Participação da Beira-Mar em outubro, em unidades",
+        "numero": "371 das 1.117 lançadas em Fortaleza · 280 vendidas",
+        "fonte": "dn-2026-11-27"
+      },
+      {
+        "fato": "Vendas de imóveis em Fortaleza e Região Metropolitana em outubro, todos os padrões",
+        "numero": "R$ 1,55 bilhão (+184,5% sobre outubro de 2025) · 2.188 unidades (+129,6%) · Fortaleza: R$ 1,27 bilhão",
+        "fonte": "jcce-2026-11-25"
+      },
+      {
+        "fato": "Vendas em Fortaleza e Região Metropolitana de janeiro a outubro, todos os padrões",
+        "numero": "R$ 8,63 bilhões (R$ 6,83 bilhões em 2025) · 15.307 unidades (+15,4%)",
+        "fonte": "construa-2026-11-26"
+      },
+      {
+        "fato": "Preço do m² em Aquiraz em outubro (Sinduscon-CE)",
+        "numero": "Apartamento R$ 11.827 · casa em condomínio R$ 12.533",
+        "fonte": "dn-2026-11-30"
+      },
+      {
+        "fato": "Preço de venda anunciado em novembro (FipeZAP)",
+        "numero": "Fortaleza +0,38% · média nacional +0,32%",
+        "fonte": [
+          "condominiointerativo-2026-12-02",
+          "tribunadoagreste-2026-12-02"
+        ]
+      }
+    ],
+    "lancamentos": [
+      {
+        "nome": "Tonino Lamborghini Business Studios Fortaleza",
+        "incorporadora": "Setai (Grupo GP) e GBM",
+        "local": "Meireles, Fortaleza",
+        "bairro": "meireles",
+        "tipo": "Studios com assinatura de marca",
+        "descricao": "28 pavimentos e cerca de 104 m, na esquina das avenidas Senador Virgílio Távora e Ana Bilhar, com studios de 25 a 40 m² e VGV acima de R$ 300 milhões, segundo as empresas. A marca Tonino Lamborghini é independente da montadora Automobili Lamborghini.",
+        "status": "Pré-lançamento, com apresentação marcada para 11 de dezembro. As matérias não trazem preço nem prazo de obra.",
+        "fonte": [
+          "portalin-2026-11-27",
+          "gcmais-2026-11-26"
+        ]
+      },
+      {
+        "nome": "Empire Tibúrcio",
+        "incorporadora": "Idibra Participações",
+        "local": "Rua Tibúrcio Cavalcante, 1040, Aldeota",
+        "bairro": "aldeota",
+        "tipo": "Torre residencial",
+        "descricao": "36 andares, 106,86 m, 108 apartamentos e 118 vagas, em estilo Art Déco, com VGV de R$ 155 milhões. A matéria traz duas faixas de metragem diferentes, por isso elas não são informadas aqui.",
+        "status": "Em aprovação na Prefeitura e em registro de incorporação; obras previstas para o 2º semestre de 2027. Preço não divulgado.",
+        "fonte": "dn-2026-11-28"
+      }
+    ],
+    "fontes": {
+      "dn-2026-11-27": {
+        "veiculo": "Diário do Nordeste",
+        "titulo": "Preço médio do m² na Beira-Mar em Fortaleza passa de R$ 27 mil; veja ranking de bairros",
+        "publicado": "2026-11-27",
+        "dados": "coluna de Victor Ximenes com a pesquisa do Sinduscon-CE de outubro de 2026",
+        "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/victor-ximenes/preco-medio-do-m-na-beira-mar-em-fortaleza-passa-de-r-27-mil-veja-ranking-de-bairros-1.3808325"
+      },
+      "jcce-2026-11-25": {
+        "veiculo": "Jornal do Comércio do Ceará",
+        "titulo": "Mercado imobiliário de Fortaleza e Região Metropolitana movimenta R$ 1,55 bilhão em outubro",
+        "publicado": "2026-11-25",
+        "dados": "Pesquisa do Mercado Imobiliário do Sinduscon-CE, outubro de 2026",
+        "url": "https://jcce.com.br/mercado-imobiliario-de-fortaleza-e-regiao-metropolitana-movimenta-r-155-bilhao-em-outubro/"
+      },
+      "construa-2026-11-26": {
+        "veiculo": "Revista Construa",
+        "titulo": "Vendas de imóveis em Fortaleza e região somam R$ 1,55 bilhão",
+        "publicado": "2026-11-26",
+        "dados": "Sinduscon-CE, janeiro a outubro de 2026, com unidades habitacionais e comerciais",
+        "url": "https://revistaconstrua.com.br/imoveis/vendas-de-imoveis-fortaleza-regiao-metropolitana-outubro-2026/"
+      },
+      "dn-2026-11-30": {
+        "veiculo": "Diário do Nordeste",
+        "titulo": "Aquiraz tem o m² mais caro da Região Metropolitana; veja preços por cidade",
+        "publicado": "2026-11-30",
+        "dados": "coluna de Victor Ximenes com a pesquisa do Sinduscon-CE de outubro de 2026",
+        "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/victor-ximenes/aquiraz-tem-o-m-mais-caro-da-regiao-metropolitana-veja-precos-por-cidade-1.3808463"
+      },
+      "condominiointerativo-2026-12-02": {
+        "veiculo": "Condomínio Interativo",
+        "titulo": "Preço dos imóveis residenciais desacelera e sobe 0,32%",
+        "publicado": "2026-12-02",
+        "dados": "Índice FipeZAP, novembro de 2026",
+        "url": "https://condominiointerativo.com.br/noticias/preco-dos-imoveis-residenciais-desacelera-e-sobe-0-32-por-cento-em-novembro-aponta-fipezap"
+      },
+      "tribunadoagreste-2026-12-02": {
+        "veiculo": "Tribuna do Agreste",
+        "titulo": "Fipezap: preço médio dos imóveis sobe 0,32% em novembro",
+        "publicado": "2026-12-02",
+        "dados": "Índice FipeZAP, novembro de 2026",
+        "url": "https://www.tribunadoagreste.com.br/geral/2026/12/02/1034869-fipezap-preco-medio-dos-imoveis-sobe-032-em-novembro"
+      },
+      "portalin-2026-11-27": {
+        "veiculo": "Portal IN",
+        "titulo": "Fortaleza terá studios com assinatura Tonino Lamborghini e VGV superior a R$ 300 milhões",
+        "publicado": "2026-11-27",
+        "dados": "declarações das incorporadoras",
+        "url": "https://www.portalin.com.br/in-estate/fortaleza-tera-studios-com-assinatura-tonino-lamborghini-e-vgv-superior-a-r-300-milhoes/"
+      },
+      "gcmais-2026-11-26": {
+        "veiculo": "GCMais",
+        "titulo": "Fortaleza vai receber empreendimento assinado pela marca Tonino Lamborghini com 104 metros de altura",
+        "publicado": "2026-11-26",
+        "dados": "declarações das incorporadoras",
+        "url": "https://gcmais.com.br/noticias/2026/11/26/fortaleza-vai-receber-empreendimento-assinado-pela-marca-tonino-lamborghini-com-104-metros-de-altura"
+      },
+      "dn-2026-11-28": {
+        "veiculo": "Diário do Nordeste",
+        "titulo": "Aldeota terá novo superprédio de R$ 155 milhões e 107 metros de altura",
+        "publicado": "2026-11-28",
+        "dados": "informações da incorporadora",
+        "url": "https://diariodonordeste.verdesmares.com.br/negocios/aldeota-tera-novo-superpredio-de-r-155-milhoes-e-107-metros-de-altura-veja-fotos-1.3806723"
+      }
+    }
   }
 ]
