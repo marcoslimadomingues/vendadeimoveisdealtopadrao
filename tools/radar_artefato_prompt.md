@@ -20,7 +20,7 @@ O endereço do relatório vem na mensagem que mandou você ler este arquivo. O t
 
 ## 2. Conferência, edição, postagem e publicação
 Siga tools/radar_prompt.md, SOMENTE as seções 2 (conferência obrigatória), 3 (edição pública), 4 (postagem do Google) e 5 (publicar), com estes ajustes:
-- Uma única edição, com a data de hoje, reunindo todos os fatos novos. "periodo" cobre desde o dia seguinte à última edição publicada.
+- Uma edição por semana do relatório, sem juntar semanas. A da semana usa a data de hoje. Se alguma semana anterior ficou sem edição no site, crie a edição dela com a data daquela semana (slug e publicado), mais os campos "incluido_em" e "atualizado" com a data de hoje. A postagem do Google é só para a edição da semana.
 - Toda fonte precisa abrir com WebFetch e conter o número. Se nenhuma abrir, não publique e diga isso no aviso final.
 - Se o push para a main for recusado, não use --force: envie para o branch `radar/<AAAA-MM-DD>` e diga no aviso final.
 - Não existe relatório interno aqui (o relatório de origem já é ele). Não crie arquivos em radar_interno/.
