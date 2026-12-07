@@ -185,6 +185,9 @@ uma fonte. Fonte inexistente, fonte não citada, bairro desconhecido ou slug dif
 palavras-chave, proposta comercial e imobiliárias concorrentes. Incorporadora citada em notícia entra, com a
 fonte. Antes de publicar, confira cada número na matéria original.
 
+- **Publicação automática (segunda, na nuvem):** uma tarefa agendada do Claude lê o relatório semanal, confere
+  cada fato na fonte e publica a edição seguindo `tools/radar_artefato_prompt.md`. O horário e o endereço do
+  relatório ficam na própria tarefa (claude.ai), não neste repositório.
 - **Rodar na sua máquina (sem a nuvem):** `radar_semanal.bat` (duplo clique). Ele confere os pré-requisitos,
   atualiza o repositório e chama o Claude Code em modo automático com o roteiro de `tools/radar_prompt.md`:
   pesquisa, confere cada fato na fonte, publica a edição na main, grava `postagens/<data>/` e o relatório
