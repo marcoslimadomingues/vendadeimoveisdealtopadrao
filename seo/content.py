@@ -224,6 +224,11 @@ class Repo:
                         erros.append(f"imóvel {i['slug']}: foto '{f['src']}' não existe em static/")
                     if not f.get("alt") or not f.get("w") or not f.get("h"):
                         erros.append(f"imóvel {i['slug']}: foto '{f['src']}' sem alt, w ou h")
+                caps = i.get("capitulos")
+                if caps and (len(caps) != len(i.get("paragrafos", [])) or not 2 <= len(caps) <= 8
+                             or any(not c.get("titulo") or c.get("foto") not in range(len(fotos)) for c in caps)):
+                    erros.append(f"imóvel {i['slug']}: capitulos exige um item por parágrafo (2 a 8), "
+                                 "com titulo e foto (posição na galeria)")
                 if i.get("preco") is not None and not isinstance(i["preco"], (int, float)):
                     erros.append(f"imóvel {i['slug']}: preco deve ser número ou ficar de fora (sob consulta)")
             if self._tem_ficha(i) and i["status"] in ENCERRADOS:

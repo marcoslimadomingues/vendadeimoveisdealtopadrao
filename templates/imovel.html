@@ -12,7 +12,7 @@
     <h1 id="titulo-imovel">{{ i.titulo }}{% if i.encerrado %} (indisponível){% endif %}</h1>
     {% set capa = i.galeria[0] %}
     <figure class="ficha__imagem">
-      <img src="{{ capa.src }}" alt="{{ capa.alt }}" width="{{ capa.w }}" height="{{ capa.h }}" fetchpriority="high" decoding="async">
+      <div class="viva">{{ m.foto(capa, "(max-width: 72rem) 100vw, 70rem", true) }}</div>
       <figcaption>{{ capa.alt }}.</figcaption>
     </figure>
     <p class="lead">{{ i.resumo_encerrado if i.encerrado else i.resumo }}</p>
@@ -28,7 +28,7 @@
     <h2 id="fotos" class="galeria__titulo">Fotos ({{ i.galeria|length }})</h2>
     <ul class="galeria__grade">
       {% for f in i.galeria[1:] %}
-      <li><a href="{{ f.src }}"><img src="{{ f.src }}" alt="{{ f.alt }}" width="{{ f.w }}" height="{{ f.h }}" loading="lazy" decoding="async"></a></li>
+      <li><a href="{{ f.src }}">{{ m.foto(f, "(max-width: 40rem) 50vw, 14rem") }}</a></li>
       {% endfor %}
     </ul>
     {% if i.galeria_nota %}<p class="fonte">{{ i.galeria_nota }}</p>{% endif %}
@@ -67,7 +67,21 @@
 
   <section aria-labelledby="descricao">
     <h2 id="descricao">Descrição d{{ i.referencia }}</h2>
+    {% if i.capitulos %}
+    {# A foto fica fixa enquanto o texto do capítulo rola (só CSS). A ordem no HTML é foto, texto, foto, texto. #}
+    <div class="historia historia--{{ i.capitulos|length }}">
+      {% for c in i.capitulos %}
+      {% set f = i.galeria[c.foto] %}
+      <figure class="historia__foto">{{ m.foto(f, "(max-width: 48rem) 100vw, 42rem") }}<figcaption>{{ f.alt }}.</figcaption></figure>
+      <div class="historia__texto">
+        <h3>{{ c.titulo }}</h3>
+        <p>{{ i.paragrafos[loop.index0] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
     {% for p in i.paragrafos %}<p>{{ p }}</p>{% endfor %}
+    {% endif %}
   </section>
 
   {% if i.amenidades %}

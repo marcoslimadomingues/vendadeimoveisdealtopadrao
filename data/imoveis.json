@@ -74,6 +74,12 @@
     ],
     "galeria_nota": "Fotos do edifício e das áreas comuns do Epic Condominium. Fotos do interior do apartamento e planta sob consulta.",
     "resumo": "Apartamento de 396,06 m² de área privativa no Epic Condominium, no Meireles, com 4 suítes e 6 vagas de garagem. O edifício da Diagonal Engenharia tem 50 pavimentos, cerca de 170 metros de altura, um apartamento por andar e rooftop panorâmico no 50º andar. Preço sob consulta.",
+    "capitulos": [
+      {"titulo": "O apartamento", "foto": 1},
+      {"titulo": "O edifício", "foto": 2},
+      {"titulo": "Rooftop e lazer", "foto": 6},
+      {"titulo": "Localização", "foto": 3}
+    ],
     "paragrafos": [
       "O apartamento tem 396,06 m² de área privativa, 4 suítes e 6 vagas de garagem. A suíte master tem banheiro duplo e closet. A planta inclui estar íntimo, gabinete, sala de home cinema, varanda, ambientes de estar e jantar, cozinha e dependência completa de serviço.",
       "O Epic Condominium, da Diagonal Engenharia, é uma torre residencial de 50 pavimentos e cerca de 170 metros de altura, com um apartamento por andar. São 3 subsolos, térreo, um pavimento de lazer e 45 pavimentos-tipo, com apartamentos de 384 m² a 444 m². O edifício tem 4 elevadores (3 sociais e 1 de serviço), lobby com pé-direito duplo e heliponto informado no projeto.",

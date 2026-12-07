@@ -19,6 +19,7 @@ from flask import Flask, Response, abort, g, render_template, request, send_from
 
 from seo.bots import BotLogger, client_ip
 from seo.content import Repo
+from seo.efeitos import mascarar_titulos, webp_srcset
 from seo.formatting import register_filters
 from seo.jsonld import Graph
 from seo.titulos import aplicar_titulos, rotular_tabelas, titulos_paginas
@@ -54,6 +55,7 @@ def create_app(data_dir: str | Path | None = None, bot_log: str | Path | None = 
     titulos = titulos_paginas(repo)  # fonte única: <title> das páginas e title dos links
     bot_logger = BotLogger(bot_log or os.environ.get("BOT_LOG", ROOT / "logs" / "bot_access.jsonl"))
     register_filters(app)
+    app.add_template_filter(webp_srcset)
     app.config.update(REPO=repo, BASE_URL=base, BOT_LOGGER=bot_logger)
 
     # Versão dos estáticos: muda quando CSS/mapa mudam, para o cache de 1 dia não segurar layout velho.
@@ -274,9 +276,10 @@ def create_app(data_dir: str | Path | None = None, bot_log: str | Path | None = 
     def cabecalhos(resp: Response) -> Response:
         if resp.mimetype == "text/html" and not resp.direct_passthrough:
             # title em links/imagens (antes do prefixo: o mapa de títulos usa rotas sem subpasta)
-            html = rotular_tabelas(aplicar_titulos(resp.get_data(as_text=True), titulos, s))
+            html = mascarar_titulos(rotular_tabelas(aplicar_titulos(resp.get_data(as_text=True), titulos, s)))
             if prefixo:
-                html = re.sub(r'(href|src)="/(?!/)', rf'\g<1>="{prefixo}/', html)
+                html = re.sub(r'(href|src|srcset)="/(?!/)', rf'\g<1>="{prefixo}/', html)
+                html = re.sub(r'srcset="[^"]*"', lambda m: m[0].replace(", /", f", {prefixo}/"), html)
             resp.set_data(html)
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"

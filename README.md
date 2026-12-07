@@ -225,3 +225,13 @@ rolável; barra fixa WhatsApp/Ligar até 48 rem; mapa em duas metades. `node too
 ## Pendências de SEO geográfico
 
 Ver `docs/PENDENTE-GEOTAG.md`.
+
+## Efeitos visuais (só CSS)
+
+Rolagem suave, título saindo de máscara, zoom nas fotos, história do imóvel e transição entre páginas ficam no
+fim de `static/css/style.css`. Nada se move para quem ativou "reduzir movimento".
+
+- **História do imóvel:** no `data/imoveis.json`, `capitulos` tem um item por parágrafo, na mesma ordem
+  (`{"titulo": "Cozinha gourmet", "foto": 4}`, em que `foto` é a posição na `galeria`, começando em 0).
+  Sem `capitulos`, a ficha mostra os parágrafos corridos.
+- **Fotos novas:** use `python tools/fotos_imovel.py`, que já gera as versões WebP.

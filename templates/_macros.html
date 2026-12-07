@@ -1,5 +1,13 @@
 {# Componentes reutilizáveis. Todo dado é visível no DOM: sem abas, accordions ou dropdowns. #}
 
+{# Foto com versão WebP responsiva quando existe; o alt e o JPG original continuam no <img>. #}
+{% macro foto(f, sizes, capa=false) %}
+{% set ss = f.src|webp_srcset(f.w) %}
+{% if ss %}<picture><source type="image/webp" srcset="{{ ss }}" sizes="{{ sizes }}">{% endif %}
+<img src="{{ f.src }}" alt="{{ f.alt }}" width="{{ f.w }}" height="{{ f.h }}"{% if capa %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+{% if ss %}</picture>{% endif %}
+{% endmacro %}
+
 {# Cartão de imóvel: a foto vem primeiro e leva à ficha. Só aparece o que o imóvel informou. #}
 {% macro card_imovel(i, nivel=3, capa=false) %}
 {% if i.encerrado %}{{ card_encerrado(i, nivel) }}{% else %}
@@ -7,7 +15,7 @@
 {% set f = i.galeria[0] %}
 <article class="card card--imovel">
   <a class="card__foto" href="{{ i.path }}">
-    <img src="{{ f.src }}" alt="{{ f.alt }}" width="{{ f.w }}" height="{{ f.h }}"{% if capa %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+    {{ foto(f, "(max-width: 40rem) 100vw, 36rem", capa) }}
     {% if i.galeria|length > 1 %}<span class="card__fotos">{{ i.galeria|length }} fotos</span>{% endif %}
   </a>
   <div class="card__corpo">

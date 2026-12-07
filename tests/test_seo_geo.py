@@ -70,7 +70,8 @@ def test_whatsapp_e_email_nos_links(client):
 def test_pagina_contato(client):
     r = client.get("/contato/")
     html = r.get_data(as_text=True)
-    assert r.status_code == 200 and "<h1>Contato e endereço da Alto Padrão Imóveis em Fortaleza</h1>" in html
+    assert r.status_code == 200 and "Contato e endereço da Alto Padrão Imóveis em Fortaleza" in " ".join(
+        re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", html)[1]).split())
     assert '<link rel="canonical" href="https://vendadeimoveisdealtopadrao.com.br/contato/">' in html
     assert any(n["@type"] == "ContactPage" for n in grafo(html))
     assert "https://vendadeimoveisdealtopadrao.com.br/contato/" in client.get("/sitemap.xml").get_data(as_text=True)
