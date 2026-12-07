@@ -10,6 +10,9 @@ O endereço do relatório vem na mensagem que mandou você ler este arquivo. O t
 
 ## 1. O que entra
 - Leia o relatório (ferramenta Artifact, action "read"). Considere a edição em destaque e as "Edições anteriores" com data posterior à última edição de data/radar.json. NÃO faça pesquisa nova: o relatório é a pauta.
+- O relatório é atualizado na mesma manhã, pouco antes de você. Se a "Última verificação" dele não for a data de
+  hoje, espere 5 minutos (`sleep 300`) e leia de novo, até 4 vezes. Se ainda assim não for a de hoje, siga com o
+  que houver e diga isso no aviso final.
 - Candidatos: só as partes de movimentações do mercado e novos empreendimentos (e o resumo desses mesmos fatos).
 - NUNCA vão ao site: concorrentes e posicionamento, palavras-chave, buscas locais, oportunidades de SEO/GEO/AEO, ações para clientes, projeções feitas pelo próprio relatório, itens marcados "a confirmar", nomes de imobiliárias ou corretores.
 - Tire o que já está em data/radar.json.
