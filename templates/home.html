@@ -22,7 +22,7 @@
 <section aria-labelledby="como-funciona">
   <h2 id="como-funciona">Como podemos ajudar</h2>
   <ul class="lista-fatos">
-    <li><strong>O que vendemos:</strong> poucos imóveis por vez, cada um com ficha própria de fotos, área, suítes e vagas.</li>
+    <li><strong>O que anunciamos:</strong> poucos imóveis por vez, cada um com ficha própria de fotos, área, suítes e vagas.</li>
     <li><strong>Onde:</strong> {% for b in bairros %}<a href="{{ b.path }}">{{ b.nome }}</a>{% if loop.revindex == 2 %} e {% elif not loop.last %}, {% endif %}{% endfor %}.</li>
     <li><strong>Atendimento:</strong> agendamos a visita e enviamos a documentação do imóvel.</li>
   </ul>

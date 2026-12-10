@@ -708,8 +708,10 @@ class Repo:
              "a": f"{s['contexto_fonte'][0]} Registro {s['creci']}, CNPJ {s['cnpj']}, escritório na {e['rua']}, {e['bairro']}, {e['cidade']} ({e['uf']})."},
             {"q": f"Onde fica o escritório da {s['nome']} {cid['em']}?",
              "a": f"Na {e['rua']}, bairro {e['bairro']}, {e['cidade']} – {e['uf']}, CEP {e['cep']}. Atendimento {s['horario_texto'].lower()}."},
-            {"home": True, "q": "Como falar com um consultor?",
-             "a": f"Pelo WhatsApp e telefone {s['telefone']} ou pelo e-mail {s['email']}. {s['horario_texto']}."},
+            {"home": True, "q": f"A {s['nome']} é uma imobiliária?",
+             "a": ("Não. Somos uma plataforma que ajuda a vender imóveis de alto padrão: trabalhamos para o imóvel ser "
+                   "encontrado no Google e nas respostas das inteligências artificiais, como o ChatGPT. Para anunciar o "
+                   f"seu, fale pelo WhatsApp {s['telefone']}.")},
             {"home": True, "q": f"Quais imóveis a {s['nome']} vende {cid['em']}?",
              "a": f"Imóveis acima de {s['limiar_texto']}: {carteira}"},
             {"q": f"Qual bairro {cid['de']} tem o m² mais caro?",
