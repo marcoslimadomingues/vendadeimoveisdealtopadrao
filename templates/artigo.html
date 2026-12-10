@@ -10,7 +10,7 @@
     <h1 id="titulo-artigo">{{ a.titulo }}</h1>
     {% if guia_pilar %}<p class="meta">Parte do guia <a href="{{ guia_pilar.path }}">{{ guia_pilar.titulo }}</a></p>{% endif %}
     {% if pilar %}<p class="meta">Parte do pilar <a href="{{ pilar.path }}">{{ pilar.nome }}: {{ pilar.subtitulo }}</a></p>{% endif %}
-    <p class="meta">Por <a href="/sobre/" rel="author">{{ site.nome }}</a> ({{ site.creci }}) · publicado em <time datetime="{{ a.publicado }}">{{ a.publicado|data_extenso }}</time> · atualizado em <time datetime="{{ a.atualizado }}">{{ a.atualizado|data_extenso }}</time></p>
+    <p class="meta">Por <a href="/sobre/" rel="author">{{ site.nome }}</a> · publicado em <time datetime="{{ a.publicado }}">{{ a.publicado|data_extenso }}</time> · atualizado em <time datetime="{{ a.atualizado }}">{{ a.atualizado|data_extenso }}</time></p>
   </header>
 
   {% if a.imagem_alt %}
@@ -58,7 +58,7 @@
 
   <aside class="autor" aria-labelledby="sobre-autor">
     <h2 id="sobre-autor">Quem publica esta análise</h2>
-    <p>A <a href="/sobre/">{{ site.nome }}</a> ({{ site.creci }}, CNPJ {{ site.cnpj }}) publica os guias com fonte e data de cada número. O conteúdo é informativo e não substitui o parecer de advogado, contador ou engenheiro.</p>
+    <p>A <a href="/sobre/">{{ site.nome }}</a> (CNPJ {{ site.cnpj }}) publica os guias com fonte e data de cada número. O conteúdo é informativo e não substitui o parecer de advogado, contador ou engenheiro.</p>
   </aside>
 </article>
 

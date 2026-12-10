@@ -87,7 +87,7 @@
     <section aria-labelledby="rodape-empresa">
       <h2 id="rodape-empresa">{{ site.nome }}</h2>
       <p>{{ site.contexto_fonte[0] }}</p>
-      <p>{{ site.razao_social }} · CNPJ {{ site.cnpj }} · {{ site.creci }}</p>
+      <p>{{ site.razao_social }} · CNPJ {{ site.cnpj }}</p>
       <address>
         {{ site.endereco.rua }}, {{ site.endereco.bairro }}<br>
         {{ site.endereco.cidade }} – {{ site.endereco.uf }}, CEP {{ site.endereco.cep }}<br>
@@ -119,7 +119,7 @@
 </footer>
 
 <nav class="barra-contato" aria-label="Contato rápido">
-  <a class="barra-contato__botao" href="https://wa.me/{{ site.whatsapp }}?text={{ (contato_msg|default('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de falar com um consultor.'))|urlencode }}">WhatsApp</a>
+  <a class="barra-contato__botao" href="https://wa.me/{{ site.whatsapp }}?text={{ (contato_msg|default('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de mais informações.'))|urlencode }}">WhatsApp</a>
   <a class="barra-contato__botao barra-contato__botao--sec" href="tel:{{ site.telefone_link }}">Ligar</a>
 </nav>
 </body>

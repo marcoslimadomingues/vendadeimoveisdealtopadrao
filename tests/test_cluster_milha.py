@@ -130,7 +130,7 @@ def test_json_ld_da_organizacao_sem_thing_e_com_tipo_unico(ctx):
     tipos = [n["@type"] for n in nos]
     assert "Thing" not in tipos and "Organization" not in tipos
     org = next(n for n in nos if n["@id"].endswith("#organizacao"))
-    assert org["@type"] == "RealEstateAgent"
+    assert org["@type"] == "LocalBusiness"
     ids = {n["@id"] for n in nos}
     about = next(n for n in nos if n["@id"].endswith("#website"))["about"]["@id"]
     assert about in ids, "about aponta para um nó existente (Service)"

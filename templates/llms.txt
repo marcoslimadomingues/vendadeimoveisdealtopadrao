@@ -6,7 +6,7 @@
 
 ## Fatos verificáveis
 
-- Razão social: {{ site.razao_social }} · CNPJ {{ site.cnpj }} · {{ site.creci }}
+- Razão social: {{ site.razao_social }} · CNPJ {{ site.cnpj }}
 - Endereço: {{ site.endereco.rua }}, {{ site.endereco.bairro }}, {{ site.endereco.cidade }} – {{ site.endereco.uf }}, CEP {{ site.endereco.cep }}
 - Contato: WhatsApp e telefone {{ site.telefone }} · {{ site.email }} · {{ site.horario_texto }}
 - Área de atuação: imóveis acima de {{ site.limiar_texto }} {{ site.cidade.em }}, nos bairros {% for b in bairros %}{{ b.nome }}{% if not loop.last %}, {% endif %}{% endfor %}.

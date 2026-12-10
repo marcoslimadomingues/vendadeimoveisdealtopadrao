@@ -17,7 +17,6 @@ from seo.jsonld import horario_estruturado  # noqa: E402
 EMAIL = "contato@vendadeimoveisdealtopadrao.com.br"
 WHATSAPP = "5585988631025"
 CNPJ = "42.451.913/0001-74"
-CRECI = "CRECI-CE J-4858"
 
 
 @pytest.fixture()
@@ -41,8 +40,8 @@ def test_dados_da_empresa_no_json_ld(client):
     assert org["taxID"] == CNPJ and org["telephone"] == "+55 85 98863-1025" and org["email"] == EMAIL
     assert org["address"]["streetAddress"] == "Avenida Beira Mar, 1497"
     assert org["address"]["addressLocality"] == "Fortaleza" and org["address"]["addressRegion"] == "CE"
-    assert org["hasCredential"]["name"] == CRECI
-    assert {i["value"] for i in org["identifier"]} == {CNPJ, CRECI}
+    assert "hasCredential" not in org
+    assert {i["value"] for i in org["identifier"]} == {CNPJ}
     assert org["contactPoint"][0]["email"] == EMAIL
     assert org["openingHoursSpecification"][0]["dayOfWeek"][0] == "Monday"
     assert org["openingHoursSpecification"][0]["dayOfWeek"][-1] == "Friday"
@@ -64,7 +63,7 @@ def test_whatsapp_e_email_nos_links(client):
     assert f"https://wa.me/{WHATSAPP}?text=" in html
     assert 'href="tel:+5585988631025"' in html
     assert f'href="mailto:{EMAIL}"' in html
-    assert CNPJ in html and CRECI in html and "Avenida Beira Mar, 1497" in html
+    assert CNPJ in html and "Avenida Beira Mar, 1497" in html
 
 
 def test_pagina_contato(client):
@@ -123,7 +122,7 @@ def test_llms_txt(client):
     txt = r.get_data(as_text=True)
     assert r.status_code == 200 and r.mimetype == "text/plain"
     assert txt.startswith("# Alto Padrão Imóveis")
-    for esperado in (CNPJ, CRECI, EMAIL, "Avenida Beira Mar, 1497",
+    for esperado in (CNPJ, EMAIL, "Avenida Beira Mar, 1497",
                      "https://vendadeimoveisdealtopadrao.com.br/milha-de-ouro-fortaleza/",
                      "https://vendadeimoveisdealtopadrao.com.br/contato/"):
         assert esperado in txt, esperado
@@ -144,3 +143,11 @@ def test_horario_estruturado(entrada, dias):
 def test_horario_invalido_falha_alto():
     with pytest.raises(ValueError):
         horario_estruturado("segunda a sexta")
+
+
+def test_a_empresa_e_plataforma_sem_creci_nem_corretagem(client):
+    """Decisão do dono (2026-12-10): nada de CRECI, imobiliária ou corretagem sobre a empresa."""
+    for path in ("/", "/sobre/", "/contato/", "/imoveis/", "/llms.txt", "/imoveis/cobertura-duplex-mucuripe-480m2/"):
+        pagina = client.get(path).get_data(as_text=True)
+        for termo in ("CRECI", "RealEstateAgent", "é uma imobiliária", "consultor", "Agendar visita"):
+            assert termo not in pagina, (path, termo)

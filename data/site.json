@@ -2,9 +2,7 @@
   "base_url": "https://vendadeimoveisdealtopadrao.com.br",
   "nome": "Alto Padrão Imóveis",
   "razao_social": "Marcos Lima Domingues",
-  "descricao": "Plataforma que ajuda a vender imóveis de altíssimo padrão em Fortaleza no Google e nas IAs, com atuação exclusiva em coberturas, apartamentos à beira-mar e casas em condomínio acima de R$ 3 milhões.",
-  "creci": "CRECI-CE J-4858",
-  "creci_orgao": "CRECI-CE",
+  "descricao": "Plataforma de venda de imóveis de altíssimo padrão em Fortaleza, com visibilidade no Google e nas IAs: coberturas, apartamentos à beira-mar e casas em condomínio acima de R$ 3 milhões.",
   "cnpj": "42.451.913/0001-74",
   "telefone": "+55 85 98863-1025",
   "telefone_link": "+5585988631025",
@@ -61,7 +59,7 @@
   "guias_home": ["preco-m2-por-bairro-fortaleza", "itbi-fortaleza-imoveis-alto-padrao", "isolamento-acustico-blindagem-gerador-imoveis-luxo"],
   "intencao_central": "Comprar, avaliar e investir em imóveis de alto padrão em Fortaleza com base em dados verificáveis de preço por m², tributos e especificação técnica.",
   "contexto_fonte": [
-    "A Alto Padrão Imóveis é uma plataforma de Fortaleza que ajuda a vender imóveis acima de R$ 3 milhões no Google e nas IAs: coberturas, apartamentos à beira-mar e casas em condomínio.",
+    "A Alto Padrão Imóveis é uma plataforma de venda de imóveis de alto padrão em Fortaleza: coberturas, apartamentos à beira-mar e casas em condomínio acima de R$ 3 milhões, para serem encontrados no Google e nas IAs.",
     "A carteira reúne poucos imóveis por vez, cada um com fotos, área, suítes, vagas e os dados que o proprietário e a construtora informaram.",
     "Os preços por m² publicados no site vêm do Sinduscon-CE, com fonte e data em cada número, e o ITBI e o ITCD são calculados com as alíquotas da Prefeitura de Fortaleza e da Lei estadual 15.812/2015."
   ],

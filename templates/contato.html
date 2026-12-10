@@ -3,9 +3,9 @@
 {% block conteudo %}
 <header class="cabecalho-pagina">
   <h1>Contato e endereço da {{ site.nome }} {{ site.cidade.em }}</h1>
-  <p class="lead">Fale com um consultor da {{ site.nome }} pelo WhatsApp, telefone ou e-mail. O escritório fica na {{ site.endereco.rua }}, bairro {{ site.endereco.bairro }}, {{ site.endereco.cidade }} – {{ site.endereco.uf }}. {{ site.horario_texto }}.</p>
+  <p class="lead">Fale com a {{ site.nome }} pelo WhatsApp, telefone ou e-mail. O escritório fica na {{ site.endereco.rua }}, bairro {{ site.endereco.bairro }}, {{ site.endereco.cidade }} – {{ site.endereco.uf }}. {{ site.horario_texto }}.</p>
   <ul class="acoes">
-    <li><a class="botao" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de falar com um consultor.')|urlencode }}">Chamar no WhatsApp</a></li>
+    <li><a class="botao" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de mais informações.')|urlencode }}">Chamar no WhatsApp</a></li>
     <li><a class="botao botao--sec" href="tel:{{ site.telefone_link }}">Ligar {{ site.telefone|tel }}</a></li>
   </ul>
 </header>
@@ -31,9 +31,8 @@
 </section>
 
 <section aria-labelledby="registro">
-  <h2 id="registro">Registro e dados cadastrais</h2>
+  <h2 id="registro">Dados cadastrais</h2>
   <dl class="fatos">
-    <div><dt>Registro</dt><dd>{{ site.creci }} ({{ site.creci_orgao }})</dd></div>
     <div><dt>CNPJ</dt><dd>{{ site.cnpj }}</dd></div>
     <div><dt>Razão social</dt><dd>{{ site.razao_social }}</dd></div>
   </dl>
@@ -42,8 +41,8 @@
 <section aria-labelledby="atendimento">
   <h2 id="atendimento">O que a equipe resolve no primeiro contato</h2>
   <ul class="lista-fatos">
-    <li>{% if imoveis %}Visita e ficha técnica de qualquer um dos {{ imoveis|length }} imóveis da carteira, com preço, custo fixo mensal e ITBI estimado.{% else %}Aviso das próximas ofertas da carteira, que está em atualização.{% endif %}</li>
-    <li>Avaliação do seu imóvel com base no preço por m² por bairro e fonte, publicado em <a href="/imoveis/">Imóveis à venda</a> e no <a href="/milha-de-ouro-fortaleza/">pilar Milha de ouro</a>.</li>
+    <li>{% if imoveis %}Informações e ficha técnica de qualquer um dos {{ imoveis|length }} imóveis da carteira, com preço, custo fixo mensal e ITBI estimado.{% else %}Aviso das próximas ofertas da carteira, que está em atualização.{% endif %}</li>
+    <li>Anúncio do seu imóvel na plataforma, para ele ser encontrado no Google e nas IAs.</li>
     <li>Dúvidas de compra, tributação e holding, respondidas em <a href="/guias/">Guias e análises</a>.</li>
   </ul>
 </section>

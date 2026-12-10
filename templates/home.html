@@ -2,10 +2,10 @@
 {% import "_macros.html" as m with context %}
 {% block conteudo %}
 {% set sd = repo.sinduscon %}
-{% set zap = 'https://wa.me/' ~ site.whatsapp ~ '?text=' ~ ('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de falar com um consultor.')|urlencode %}
+{% set zap = 'https://wa.me/' ~ site.whatsapp ~ '?text=' ~ ('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de mais informações.')|urlencode %}
 <section class="abertura abertura--vitrine" aria-labelledby="titulo-pagina">
   <h1 id="titulo-pagina">{{ site.entidade_central.nome }}</h1>
-  <p class="lead">Coberturas, apartamentos à beira-mar e casas em condomínio acima de {{ site.limiar_texto }}. Fale direto com um consultor.</p>
+  <p class="lead">Coberturas, apartamentos à beira-mar e casas em condomínio acima de {{ site.limiar_texto }}. Fale direto com a gente.</p>
   {% if imoveis %}
   <div class="grade grade--vitrine">
     {% for i in imoveis %}{{ m.card_imovel(i, 2, capa=loop.first) }}{% endfor %}
@@ -24,7 +24,7 @@
   <ul class="lista-fatos">
     <li><strong>O que anunciamos:</strong> poucos imóveis por vez, cada um com ficha própria de fotos, área, suítes e vagas.</li>
     <li><strong>Onde:</strong> {% for b in bairros %}<a href="{{ b.path }}">{{ b.nome }}</a>{% if loop.revindex == 2 %} e {% elif not loop.last %}, {% endif %}{% endfor %}.</li>
-    <li><strong>Atendimento:</strong> agendamos a visita e enviamos a documentação do imóvel.</li>
+    <li><strong>Contato:</strong> fale pelo WhatsApp para saber mais sobre o imóvel.</li>
   </ul>
 </section>
 
@@ -45,8 +45,8 @@
 {{ m.perguntas(faq, "perguntas-frequentes", "Perguntas frequentes") }}
 
 <aside class="contato" aria-labelledby="fale">
-  <h2 id="fale">Fale com um consultor</h2>
-  <p>{{ site.nome }} ({{ site.creci }}). {{ site.horario_texto }}.</p>
+  <h2 id="fale">Fale com a gente</h2>
+  <p>{{ site.nome }}. {{ site.horario_texto }}.</p>
   <ul class="acoes">
     <li><a class="botao" href="{{ zap }}">WhatsApp</a></li>
     <li><a class="botao botao--sec" href="tel:{{ site.telefone_link }}">{{ site.telefone|tel }}</a></li>

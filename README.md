@@ -3,7 +3,8 @@
 Site HTML5 renderizado no servidor (Flask + Jinja2), exportado como site estático e publicado no
 **GitHub Pages**. Sem JavaScript no navegador, sem banco de dados, sem hospedagem paga.
 
-> **Só dado real.** Empresa, CRECI e CNPJ são reais; o m² por bairro vem do Sinduscon-CE e os tributos da
+> **Só dado real.** Empresa e CNPJ são reais; a empresa se apresenta como plataforma de venda de imóveis (sem CRECI nem
+> corretagem, decisão do dono de 12/2026); o m² por bairro vem do Sinduscon-CE e os tributos da
 > legislação citada. O site não publica pessoas nem métrica própria. Os imóveis de demonstração ficam só em
 > `tests/dados/` (os testes usam essa carteira). `python tools/pre_publicacao.py` lista o que falta;
 > enquanto houver pendência, o site é publicado com `noindex`.

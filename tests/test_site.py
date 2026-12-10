@@ -153,7 +153,7 @@ def test_jsonld_artigo_assinado_pela_organizacao(ctx):
     for a in repo.artigos.values():
         nodes = grafo(client.get(a["path"]).get_data(as_text=True))
         artigo = por_tipo(nodes, "Article")[0]
-        org = por_tipo(nodes, "RealEstateAgent")[0]
+        org = por_tipo(nodes, "LocalBusiness")[0]
         assert artigo["publisher"]["@id"] == org["@id"] and artigo["author"]["@id"] == org["@id"]
         assert not por_tipo(nodes, "Person"), "o site não publica pessoas"
 

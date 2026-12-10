@@ -705,14 +705,14 @@ class Repo:
                     f"a carteira está em atualização; fale com a equipe sobre os bairros {bairros_txt}.")
         return [
             {"home": True, "q": f"O que é a {s['nome']}?",
-             "a": f"{s['contexto_fonte'][0]} Registro {s['creci']}, CNPJ {s['cnpj']}, escritório na {e['rua']}, {e['bairro']}, {e['cidade']} ({e['uf']})."},
+             "a": f"{s['contexto_fonte'][0]} CNPJ {s['cnpj']}, escritório na {e['rua']}, {e['bairro']}, {e['cidade']} ({e['uf']})."},
             {"q": f"Onde fica o escritório da {s['nome']} {cid['em']}?",
              "a": f"Na {e['rua']}, bairro {e['bairro']}, {e['cidade']} – {e['uf']}, CEP {e['cep']}. Atendimento {s['horario_texto'].lower()}."},
-            {"home": True, "q": f"A {s['nome']} é uma imobiliária?",
-             "a": ("Não. Somos uma plataforma que ajuda a vender imóveis de alto padrão: trabalhamos para o imóvel ser "
-                   "encontrado no Google e nas respostas das inteligências artificiais, como o ChatGPT. Para anunciar o "
-                   f"seu, fale pelo WhatsApp {s['telefone']}.")},
-            {"home": True, "q": f"Quais imóveis a {s['nome']} vende {cid['em']}?",
+            {"home": True, "q": f"Como a {s['nome']} ajuda a vender meu imóvel?",
+             "a": ("Somos uma plataforma de venda de imóveis de alto padrão: publicamos o anúncio e trabalhamos para ele "
+                   "ser encontrado no Google e nas respostas das inteligências artificiais, como o ChatGPT. Para anunciar "
+                   f"o seu, fale pelo WhatsApp {s['telefone']}.")},
+            {"home": True, "q": f"Quais imóveis estão à venda na {s['nome']}?",
              "a": f"Imóveis acima de {s['limiar_texto']}: {carteira}"},
             {"q": f"Qual bairro {cid['de']} tem o m² mais caro?",
              "a": (f"{sd['ranking'][0]['nome']}, com {brl(sd['ranking'][0]['m2'])} em {sd['ref_txt']}, segundo o "

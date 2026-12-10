@@ -1,11 +1,11 @@
 """Gerador de dados estruturados Schema.org (JSON-LD) com @graph único por página.
 
 Cada página recebe, injetado estaticamente no <head> pelo servidor:
-  - nós globais: Organization/RealEstateAgent, WebSite e a Entidade Central;
+  - nós globais: Organization/LocalBusiness, WebSite e a Entidade Central;
   - o nó da página (WebPage, RealEstateListing, CollectionPage, ProfilePage...);
   - BreadcrumbList e os nós específicos (Offer, SingleFamilyResidence/Apartment,
     Article, VideoObject, Dataset, Question...).
-A autoria é sempre da organização (CNPJ e CRECI): o site não publica pessoas.
+A autoria é sempre da organização (CNPJ): o site não publica pessoas.
 Os nós se referenciam por @id, formando um grafo de entidades conectado.
 """
 from __future__ import annotations
@@ -58,7 +58,7 @@ class Graph:
     @property
     def org_publicadora(self) -> dict:
         # Dataset.publisher: o Google só aceita Organization ou Person e não herda o tipo do nó global
-        # (RealEstateAgent) pelo @id, então o tipo vai explícito; o @id liga ao mesmo nó.
+        # (LocalBusiness) pelo @id, então o tipo vai explícito; o @id liga ao mesmo nó.
         return {"@type": "Organization", **self.org, "name": self.site["nome"], "url": self.url("/")}
 
     @property
@@ -79,7 +79,7 @@ class Graph:
     def _organizacao(self) -> dict:
         s, e = self.site, self.site["endereco"]
         return {
-            "@type": "RealEstateAgent",
+            "@type": "LocalBusiness",
             **self.org,
             "name": s["nome"],
             "legalName": s["razao_social"],
@@ -92,7 +92,6 @@ class Graph:
             "taxID": s["cnpj"],
             "identifier": [
                 {"@type": "PropertyValue", "propertyID": "CNPJ", "value": s["cnpj"]},
-                {"@type": "PropertyValue", "propertyID": s["creci_orgao"], "value": s["creci"]},
             ],
             "telephone": s["telefone"],
             "email": s["email"],
@@ -120,12 +119,6 @@ class Graph:
             "areaServed": self.cidade(),
             "knowsAbout": [s["entidade_central"]["nome"], *(b["nome"] for b in self.repo.bairros.values()),
                            "Holding familiar", "Isolamento acústico", "Blindagem arquitetônica"],
-            "hasCredential": {
-                "@type": "EducationalOccupationalCredential",
-                "credentialCategory": "Registro profissional de imobiliária",
-                "name": s["creci"],
-                "recognizedBy": {"@type": "Organization", "name": s["creci_orgao"]},
-            },
             **({"sameAs": s["sameAs"]} if s["sameAs"] else {}),
         }
 
@@ -144,7 +137,7 @@ class Graph:
     def _entidade_central(self) -> dict:
         ec = self.site["entidade_central"]
         return {"@type": "Service", **self.entidade, "name": ec["nome"], "description": ec["descricao"],
-                "serviceType": "Intermediação de imóveis de alto padrão", "provider": self.org,
+                "serviceType": "Plataforma de venda de imóveis de alto padrão", "provider": self.org,
                 "areaServed": self.cidade()}
 
     # ------------------------------------------------------ nós reutilizáveis

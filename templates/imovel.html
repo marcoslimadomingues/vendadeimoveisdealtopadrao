@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
-{% set contato_msg = ('Tenho um imóvel parecido com o ' ~ imovel.codigo ~ ' (' ~ imovel.titulo ~ ') e gostaria de avaliar a venda.') if imovel.encerrado else ('Tenho interesse no imóvel ' ~ imovel.codigo ~ ' (' ~ imovel.titulo ~ ').') %}
+{% set contato_msg = ('Tenho um imóvel parecido com o ' ~ imovel.codigo ~ ' (' ~ imovel.titulo ~ ') e quero anunciar o meu.') if imovel.encerrado else ('Tenho interesse no imóvel ' ~ imovel.codigo ~ ' (' ~ imovel.titulo ~ ').') %}
 {% block og_type %}article{% endblock %}
 {% block og_image %}{{ imovel.imagem|og_png }}{% endblock %}
 {% block conteudo %}
@@ -175,17 +175,17 @@
   {% if i.encerrado %}
   <aside class="contato" aria-labelledby="contato">
     <h2 id="contato">Tem um imóvel parecido para vender?</h2>
-    <p>{{ i.referencia|cap }} não está mais disponível desde {{ i.data_encerramento|data_extenso }}. Se você tem um imóvel de padrão semelhante {{ bairro.em }} ou na região, a {{ site.nome }} ({{ site.creci }}) faz uma avaliação com base no preço do m² do bairro, com fonte e data.</p>
+    <p>{{ i.referencia|cap }} não está mais disponível desde {{ i.data_encerramento|data_extenso }}. Se você tem um imóvel de padrão semelhante {{ bairro.em }} ou na região, anuncie na {{ site.nome }} para ele ser encontrado no Google e nas IAs.</p>
     <ul class="acoes">
-      <li><a class="botao" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Tenho um imóvel parecido com o ' ~ i.codigo ~ ' e gostaria de avaliar a venda.')|urlencode }}">Avaliar meu imóvel no WhatsApp</a></li>
+      <li><a class="botao" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Tenho um imóvel parecido com o ' ~ i.codigo ~ ' e quero anunciar o meu.')|urlencode }}">Anunciar meu imóvel no WhatsApp</a></li>
       <li><a class="botao botao--sec" href="tel:{{ site.telefone_link }}">{{ site.telefone|tel }}</a></li>
-      <li><!--email_off--><a class="botao botao--sec" href="mailto:{{ site.email }}?subject={{ ('Avaliação de imóvel parecido com ' ~ i.codigo)|urlencode }}">E-mail</a><!--/email_off--></li>
+      <li><!--email_off--><a class="botao botao--sec" href="mailto:{{ site.email }}?subject={{ ('Quero anunciar um imóvel parecido com ' ~ i.codigo)|urlencode }}">E-mail</a><!--/email_off--></li>
     </ul>
   </aside>
   {% else %}
   <aside class="contato" aria-labelledby="contato">
-    <h2 id="contato">Agendar visita</h2>
-    <p>A {{ site.nome }} ({{ site.creci }}) agenda a visita e envia a documentação d{{ i.referencia }}.</p>
+    <h2 id="contato">Saiba mais sobre este imóvel</h2>
+    <p>Fale com a {{ site.nome }} para receber mais informações sobre {{ i.referencia }}.</p>
     <ul class="acoes">
       <li><a class="botao" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Tenho interesse no imóvel ' ~ i.codigo)|urlencode }}">WhatsApp</a></li>
       <li><a class="botao botao--sec" href="tel:{{ site.telefone_link }}">{{ site.telefone|tel }}</a></li>

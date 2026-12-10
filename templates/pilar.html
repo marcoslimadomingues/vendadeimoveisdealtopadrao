@@ -9,7 +9,7 @@
   <header class="cabecalho-pagina">
     <p class="card__tipo">Pilar de mercado · {{ site.cidade.nome }}, {{ site.cidade.estado }}</p>
     <h1 id="titulo-pilar">{{ p.titulo_h1 }}</h1>
-    <p class="meta">Por <a href="/sobre/" rel="author">{{ site.nome }}</a> ({{ site.creci }}) · publicado em <time datetime="{{ p.publicado }}">{{ p.publicado|data_extenso }}</time> · atualizado em <time datetime="{{ p.atualizado }}">{{ p.atualizado|data_extenso }}</time></p>
+    <p class="meta">Por <a href="/sobre/" rel="author">{{ site.nome }}</a> · publicado em <time datetime="{{ p.publicado }}">{{ p.publicado|data_extenso }}</time> · atualizado em <time datetime="{{ p.atualizado }}">{{ p.atualizado|data_extenso }}</time></p>
   </header>
 
   <section class="resumo" aria-labelledby="resumo-executivo">
@@ -166,7 +166,7 @@
       {% endfor %}
       <li>Mapa, ruas, marcos e distâncias: OpenStreetMap, © colaboradores do OpenStreetMap, licença <a href="https://www.openstreetmap.org/copyright" rel="noopener">ODbL</a>, consulta em {{ g.consulta|data_extenso }}.</li>
     </ul>
-    <p class="aviso">Conteúdo informativo. Valores de mercado variam por levantamento, recorte e data. Confirme preços e condições diretamente com a incorporadora ou a imobiliária antes de decidir.</p>
+    <p class="aviso">Conteúdo informativo. Valores de mercado variam por levantamento, recorte e data. Confirme preços e condições diretamente com a incorporadora ou o anunciante antes de decidir.</p>
   </section>
 </article>
 

@@ -27,7 +27,7 @@ def titulos_paginas(repo: Repo) -> dict[str, str]:
         "/": f"{s['entidade_central']['nome']} | {s['nome']}",
         "/imoveis/": f"Imóveis de altíssimo padrão à venda {cid['em']}{ofertas}",
         "/guias/": f"Guias e análises do mercado de imóveis de alto padrão {cid['em']}",
-        "/sobre/": f"Sobre a {s['nome']}: plataforma de imóveis de alto padrão {cid['em']} ({s['creci']})",
+        "/sobre/": f"Sobre a {s['nome']}: plataforma de venda de imóveis de alto padrão {cid['em']}",
         "/contato/": f"Contato e endereço da {s['nome']}: WhatsApp, e-mail e {s['endereco']['bairro']}, {cid['nome']}",
     }
     t.update({i["path"]: f"{i['titulo']} — {i['codigo']}" for i in repo.ativos()})
