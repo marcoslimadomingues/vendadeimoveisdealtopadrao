@@ -88,8 +88,8 @@ def create_app(data_dir: str | Path | None = None, bot_log: str | Path | None = 
                      "do Sinduscon-CE por bairro, ITBI calculado e ficha técnica de cada imóvel.")
         return pagina("home.html", path="/", titulo=titulo, descricao=descricao,
                       jsonld=graph.home("/", titulo, descricao),
-                      imoveis=repo.ativos(), artigos=repo.artigos_recentes(),
-                      bairros=repo.bairros_por_m2(), faq=repo.faq_institucional())
+                      imoveis=repo.ativos(), guias=[repo.artigos[g] for g in s["guias_home"]],
+                      bairros=repo.bairros_por_m2(), faq=[q for q in repo.faq_institucional() if q.get("home")])
 
     @app.get("/imoveis/")
     def imoveis():
@@ -214,7 +214,8 @@ def create_app(data_dir: str | Path | None = None, bot_log: str | Path | None = 
         titulo = titulos[path]
         descricao = repo.site["contexto_fonte"][0] + " " + repo.site["contexto_fonte"][1]
         return pagina("sobre.html", path=path, titulo=titulo, descricao=descricao, crumbs=crumbs,
-                      jsonld=graph.sobre(path, titulo, descricao, crumbs), bairros=repo.bairros_por_m2())
+                      jsonld=graph.sobre(path, titulo, descricao, crumbs), bairros=repo.bairros_por_m2(),
+                      faq=[q for q in repo.faq_institucional() if not q.get("home")])
 
     @app.get("/contato/")
     def contato():

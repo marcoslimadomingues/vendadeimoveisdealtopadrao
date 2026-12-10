@@ -704,13 +704,13 @@ class Repo:
         carteira = (f"a carteira atual tem {n} oferta{'s' if n > 1 else ''}{faixa}, nos bairros {bairros_txt}." if ativos else
                     f"a carteira está em atualização; fale com a equipe sobre os bairros {bairros_txt}.")
         return [
-            {"q": f"O que é a {s['nome']}?",
+            {"home": True, "q": f"O que é a {s['nome']}?",
              "a": f"{s['contexto_fonte'][0]} Registro {s['creci']}, CNPJ {s['cnpj']}, escritório na {e['rua']}, {e['bairro']}, {e['cidade']} ({e['uf']})."},
             {"q": f"Onde fica o escritório da {s['nome']} {cid['em']}?",
              "a": f"Na {e['rua']}, bairro {e['bairro']}, {e['cidade']} – {e['uf']}, CEP {e['cep']}. Atendimento {s['horario_texto'].lower()}."},
-            {"q": "Como falar com um consultor?",
+            {"home": True, "q": "Como falar com um consultor?",
              "a": f"Pelo WhatsApp e telefone {s['telefone']} ou pelo e-mail {s['email']}. {s['horario_texto']}."},
-            {"q": f"Quais imóveis a {s['nome']} vende {cid['em']}?",
+            {"home": True, "q": f"Quais imóveis a {s['nome']} vende {cid['em']}?",
              "a": f"Imóveis acima de {s['limiar_texto']}: {carteira}"},
             {"q": f"Qual bairro {cid['de']} tem o m² mais caro?",
              "a": (f"{sd['ranking'][0]['nome']}, com {brl(sd['ranking'][0]['m2'])} em {sd['ref_txt']}, segundo o "

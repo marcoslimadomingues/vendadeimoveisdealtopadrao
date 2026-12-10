@@ -2,60 +2,55 @@
 {% import "_macros.html" as m with context %}
 {% block conteudo %}
 {% set sd = repo.sinduscon %}
+{% set zap = 'https://wa.me/' ~ site.whatsapp ~ '?text=' ~ ('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de falar com um consultor.')|urlencode %}
 <section class="abertura abertura--vitrine" aria-labelledby="titulo-pagina">
   <h1 id="titulo-pagina">{{ site.entidade_central.nome }}</h1>
+  <p class="lead">Coberturas, apartamentos à beira-mar e casas em condomínio acima de {{ site.limiar_texto }}. Fale direto com um consultor.</p>
   {% if imoveis %}
   <div class="grade grade--vitrine">
     {% for i in imoveis %}{{ m.card_imovel(i, 2, capa=loop.first) }}{% endfor %}
   </div>
   {% else %}
-  <p class="lead">A carteira está em atualização: fale com a equipe sobre os imóveis disponíveis.</p>
+  <p>A carteira está em atualização: fale com a equipe sobre os imóveis disponíveis.</p>
   {% endif %}
   <ul class="acoes">
-    <li><a class="botao" href="/imoveis/">Ver imóveis disponíveis</a></li>
-    <li><a class="botao botao--sec" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de falar com um consultor.')|urlencode }}">Falar com um consultor no WhatsApp</a></li>
+    <li><a class="botao" href="{{ zap }}">Falar no WhatsApp</a></li>
+    <li><a class="botao botao--sec" href="/imoveis/">Ver imóveis disponíveis</a></li>
   </ul>
 </section>
 
-<section aria-labelledby="sobre-carteira">
-  <h2 id="sobre-carteira">Coberturas, apartamentos à beira-mar e casas acima de {{ site.limiar_texto }}</h2>
-  <p class="lead">{{ site.contexto_fonte[0] }} {{ site.contexto_fonte[1] }} O preço do m² de {{ bairros|length }} bairros vem do Sinduscon-CE: {% for b in bairros %}{{ b.nome }}{% if loop.revindex == 2 %} e {% elif not loop.last %}, {% endif %}{% endfor %}.</p>
-  <p>{{ site.intencao_central }} Cada ficha traz fotos, área, suítes e vagas, e o preço por m² comparado ao do bairro quando o preço é divulgado. Dados técnicos do edifício, como acústica, blindagem e gerador, aparecem só quando há documento.</p>
-  <p><a class="botao" href="/imoveis/">Ver imóveis disponíveis</a></p>
+<section aria-labelledby="como-funciona">
+  <h2 id="como-funciona">Como podemos ajudar</h2>
+  <ul class="lista-fatos">
+    <li><strong>O que vendemos:</strong> poucos imóveis por vez, cada um com ficha própria de fotos, área, suítes e vagas.</li>
+    <li><strong>Onde:</strong> {% for b in bairros %}<a href="{{ b.path }}">{{ b.nome }}</a>{% if loop.revindex == 2 %} e {% elif not loop.last %}, {% endif %}{% endfor %}.</li>
+    <li><strong>Atendimento:</strong> agendamos a visita e enviamos a documentação do imóvel.</li>
+  </ul>
 </section>
-
 
 <section aria-labelledby="indicadores">
-  <h2 id="indicadores">Preço do m² nos bairros de alto padrão {{ site.cidade.em }}</h2>
-  <p>Entre os bairros atendidos, {{ bairros[0].nome }} tem o m² mais caro ({{ bairros[0].preco_m2|brl }}) e {{ (bairros|last).nome }} o mais baixo ({{ (bairros|last).preco_m2|brl }}), segundo o Sinduscon-CE ({{ sd.ref_txt }}). A média de {{ site.cidade.nome }} foi de {{ sd.fortaleza.m2|brl }}.</p>
-  {{ m.tabela_bairros(bairros, "Preço do m² nos bairros atendidos pela " ~ site.nome ~ " (Sinduscon-CE, " ~ sd.ref_txt ~ ")") }}
+  <h2 id="indicadores">Preço do m² {{ site.cidade.em }}</h2>
+  <p>Entre os bairros atendidos, {{ bairros[0].nome }} tem o m² mais caro ({{ bairros[0].preco_m2|brl }}) e {{ (bairros|last).nome }} o mais baixo ({{ (bairros|last).preco_m2|brl }}), segundo o Sinduscon-CE ({{ sd.ref_txt }}). <a href="/guias/preco-m2-por-bairro-fortaleza/">Ver a tabela por bairro</a>.</p>
+  {% for pl in repo.pilares.values() %}<p><a href="{{ pl.path }}">{{ pl.nome }}: {{ pl.subtitulo }}</a></p>{% endfor %}
 </section>
-
-{% for pl in repo.pilares.values() %}
-<section aria-labelledby="pilar-{{ pl.slug }}">
-  <h2 id="pilar-{{ pl.slug }}">{{ pl.nome }}: {{ pl.subtitulo }}</h2>
-  <p>{{ pl.resumo }}</p>
-  <p><a class="botao" href="{{ pl.path }}">Ver mapa, ruas e preço do m² por fonte</a></p>
-</section>
-{% endfor %}
 
 <section aria-labelledby="guias">
-  <h2 id="guias">Guias e análises para compradores de imóveis de luxo</h2>
-  <div class="grade">
-    {% for a in artigos %}{{ m.card_artigo(a) }}{% endfor %}
-  </div>
-</section>
-
-<p><a class="botao" href="/imoveis/">Ver imóveis disponíveis</a></p>
-
-<section aria-labelledby="autoridade">
-  <h2 id="autoridade">Por que a {{ site.nome }} é fonte sobre imóveis de alto padrão {{ site.cidade.em }}</h2>
+  <h2 id="guias">Antes de comprar</h2>
   <ul class="lista-fatos">
-    {% for fato in site.contexto_fonte %}<li>{{ fato }}</li>{% endfor %}
-    <li>Registro {{ site.creci }}, CNPJ {{ site.cnpj }}, escritório na {{ site.endereco.rua }}, {{ site.endereco.bairro }}. <a href="/sobre/">Dados cadastrais e metodologia</a>.</li>
+    {% for a in guias %}<li><a href="{{ a.path }}">{{ a.titulo }}</a></li>{% endfor %}
   </ul>
+  <p><a href="/guias/">Ver todos os guias e análises</a></p>
 </section>
 
-{{ m.perguntas(faq, "perguntas-frequentes", "Perguntas frequentes sobre a " ~ site.nome ~ " e o mercado " ~ site.cidade.de) }}
-<p class="fonte">Dúvidas que não estão aqui? <a href="/contato/">Fale com a equipe</a>.</p>
+{{ m.perguntas(faq, "perguntas-frequentes", "Perguntas frequentes") }}
+
+<aside class="contato" aria-labelledby="fale">
+  <h2 id="fale">Fale com um consultor</h2>
+  <p>{{ site.nome }} ({{ site.creci }}). {{ site.horario_texto }}.</p>
+  <ul class="acoes">
+    <li><a class="botao" href="{{ zap }}">WhatsApp</a></li>
+    <li><a class="botao botao--sec" href="tel:{{ site.telefone_link }}">{{ site.telefone|tel }}</a></li>
+    <li><a class="botao botao--sec" href="/imoveis/">Ver imóveis disponíveis</a></li>
+  </ul>
+</aside>
 {% endblock %}

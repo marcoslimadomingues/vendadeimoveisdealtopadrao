@@ -206,8 +206,9 @@ fonte. Antes de publicar, confira cada número na matéria original.
 
 ### Navegação até o imóvel (home)
 
-Quem chega vê o imóvel primeiro: a vitrine fica logo depois da abertura e o dado de mercado vem abaixo. O botão
-"Ver imóveis disponíveis" (→ `/imoveis/`) aparece na abertura, no fim da vitrine e depois dos guias. O cabeçalho é
+A home é curta (decisão do dono, 12/2026): título, uma frase, o imóvel com WhatsApp em destaque, três pontos sobre o
+atendimento, uma linha de preço do m², três guias (`guias_home` em `data/site.json`), três perguntas e o contato.
+Detalhes ficam em `/sobre/` (inclusive as outras perguntas), nos guias e nas páginas de bairro. O cabeçalho é
 `sticky`: no desktop fica inteiro à vista; no celular a linha da marca rola para fora (`top` negativo) e o menu, com
 "Imóveis", permanece no topo. `scroll-padding-top` evita que âncoras (`#id`) fiquem sob o cabeçalho.
 

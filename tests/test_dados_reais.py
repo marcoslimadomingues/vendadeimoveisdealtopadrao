@@ -91,7 +91,7 @@ def test_home_nao_promete_especificacao_que_o_imovel_nao_tem(tmp_path):
     client, _ = montar(tmp_path)
     html = client.get("/").get_data(as_text=True)
     assert "Todos os imóveis da carteira têm" not in html
-    assert "aparecem só quando há documento" in html
+    assert "aparecem só quando há documento" in client.get("/sobre/").get_data(as_text=True)
 
 
 @pytest.mark.parametrize("n,esperado", [(0, "está em atualização"), (1, "1 imóvel à venda")])

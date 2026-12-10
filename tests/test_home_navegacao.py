@@ -28,38 +28,36 @@ def secoes(html: str) -> list[str]:
     return re.findall(r'<section[^>]*aria-labelledby="([^"]+)"', corpo)
 
 
-def test_imoveis_com_foto_logo_abaixo_do_titulo_antes_de_qualquer_texto(home):
-    """Decisão do dono (2026-10-21): quem abre o site vê os imóveis, com foto, antes das informações."""
+def corpo_de(html: str) -> str:
+    return html.split('<main id="conteudo"')[1].split("</main>")[0]
+
+
+def test_uma_frase_e_logo_os_imoveis_com_foto(home):
+    """Decisão do dono (2026-12-10): uma frase diz o que é o portal; em seguida vêm os imóveis com foto."""
     html, repo = home
-    corpo = html.split('<main id="conteudo"')[1].split("</main>")[0]
-    ordem = secoes(html)
-    assert ordem[0] == "titulo-pagina", ordem
-    primeiro_cartao = corpo.index('class="card card--imovel"')
-    assert primeiro_cartao < corpo.index('<p class="lead"'), "nenhum parágrafo antes da vitrine"
-    assert primeiro_cartao < corpo.index('id="sobre-carteira"') < corpo.index('id="indicadores"')
+    corpo = corpo_de(html)
+    assert secoes(html)[0] == "titulo-pagina"
+    antes = corpo[:corpo.index('class="card card--imovel"')]
+    assert antes.count("<p") == 1 and "acima de" in antes, "só a frase de apresentação antes da vitrine"
     capa = repo.ativos()[0]["galeria"][0]["src"]
     assert re.search(rf'<img src="{re.escape(capa)}"[^>]*fetchpriority="high"', corpo), "a 1ª foto carrega primeiro"
 
 
-def test_conteudo_da_home_nao_foi_removido(home):
+def test_home_enxuta_com_contato_em_destaque(home):
     html, repo = home
-    ordem = secoes(html)
-    for esperado in ("titulo-pagina", "sobre-carteira", "indicadores", "guias", "autoridade", "perguntas-frequentes"):
-        assert esperado in ordem, esperado
-    for pl in repo.pilares.values():
-        assert f"pilar-{pl.slug}" in ordem if hasattr(pl, "slug") else f"pilar-{pl['slug']}" in ordem
+    corpo = corpo_de(html)
+    assert secoes(html) == ["titulo-pagina", "como-funciona", "indicadores", "guias", "perguntas-frequentes"]
+    assert "<table" not in corpo, "a tabela do m² fica no guia"
+    palavras = len(re.sub(r"<[^>]+>", " ", re.sub(r"</?span[^>]*>", "", corpo)).split())
+    assert palavras <= 600, palavras
+    botoes = re.findall(r'<a class="botao" href="([^"]+)"', corpo)
+    assert len(botoes) == 2 and all("wa.me/" in b for b in botoes), "o botão em destaque é sempre o WhatsApp"
+    assert corpo.count('href="/imoveis/"') >= 2
+    for destino in ("/guias/", "/guias/preco-m2-por-bairro-fortaleza/", *(b["path"] for b in repo.bairros.values()),
+                    *(p["path"] for p in repo.pilares.values())):
+        assert f'href="{destino}"' in corpo, destino
     for i in repo.ativos():
         assert f'href="{i["path"]}"' in html
-
-
-def test_botao_ver_imoveis_disponiveis_em_pontos_da_pagina(home):
-    html, _ = home
-    corpo = html.split('<main id="conteudo"')[1].split("</main>")[0]
-    botoes = [m.start() for m in re.finditer(r'<a class="botao" href="/imoveis/"[^>]*>Ver imóveis disponíveis</a>', corpo)]
-    assert len(botoes) >= 3, "um fechando a vitrine, um no texto da carteira e um mais abaixo"
-    assert botoes[0] < corpo.index('id="sobre-carteira"'), "o primeiro fecha a vitrine"
-    assert corpo.index('id="sobre-carteira"') < botoes[1] < corpo.index('id="indicadores"')
-    assert botoes[-1] > corpo.index('id="guias"') and botoes[-1] < corpo.index('id="autoridade"'), "o último fica mais abaixo"
 
 
 def test_menu_imoveis_e_o_primeiro_item(home):

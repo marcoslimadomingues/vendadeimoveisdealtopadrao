@@ -235,7 +235,7 @@ class Graph:
         imoveis = self.repo.ativos()
         lista = self.lista(path, "destaques", "Imóveis de altíssimo padrão em destaque",
                            [(i["titulo"], i["path"]) for i in imoveis])
-        perguntas = self.perguntas(path, self.repo.faq_institucional())
+        perguntas = self.perguntas(path, [q for q in self.repo.faq_institucional() if q.get("home")])
         pagina = self.pagina(["WebPage", "FAQPage"], path, titulo, descricao,
                              mainEntity={"@id": lista["@id"]},
                              hasPart=[{"@id": q["@id"]} for q in perguntas],
@@ -506,5 +506,7 @@ class Graph:
         return self.render(*nodes)
 
     def sobre(self, path: str, titulo: str, descricao: str, crumbs) -> str:
-        pagina = self.pagina("AboutPage", path, titulo, descricao, crumbs, mainEntity=self.org)
-        return self.render(pagina, self.trilha(path, crumbs))
+        perguntas = self.perguntas(path, [q for q in self.repo.faq_institucional() if not q.get("home")])
+        pagina = self.pagina(["AboutPage", "FAQPage"], path, titulo, descricao, crumbs, mainEntity=self.org,
+                             hasPart=[{"@id": q["@id"]} for q in perguntas])
+        return self.render(pagina, self.trilha(path, crumbs), *perguntas)

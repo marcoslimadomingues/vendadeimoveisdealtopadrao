@@ -105,11 +105,16 @@ def test_home_com_faq_visivel_e_no_json_ld(client):
     nos = grafo(html)
     perguntas = [n for n in nos if n["@type"] == "Question"]
     pagina = next(n for n in nos if n["@id"].endswith("/#webpage"))
-    assert "FAQPage" in pagina["@type"] and len(perguntas) >= 6
+    assert "FAQPage" in pagina["@type"] and len(perguntas) == 3
+    # as demais perguntas saíram da home e ficam em /sobre/, com o próprio FAQPage
+    sobre = client.get("/sobre/").get_data(as_text=True)
+    no_sobre = [n for n in grafo(sobre) if n["@type"] == "Question"]
+    assert len(no_sobre) >= 4
+    for fonte, nos_pagina in ((html, perguntas), (sobre, no_sobre)):
+        for q in nos_pagina:  # todo texto do JSON-LD também está visível na página
+            assert q["name"] in fonte and q["acceptedAnswer"]["text"][:60] in fonte
     assert len(pagina["hasPart"]) == len(perguntas)
-    for q in perguntas:  # todo texto do JSON-LD também está visível na página
-        assert q["name"] in html and q["acceptedAnswer"]["text"][:60] in html
-    texto = " ".join(q["acceptedAnswer"]["text"] for q in perguntas)
+    texto = " ".join(q["acceptedAnswer"]["text"] for q in perguntas + no_sobre)
     assert "Avenida Beira Mar, 1497" in texto and "4%" in texto and "2%" in texto and CNPJ in texto
 
 

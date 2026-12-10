@@ -11,6 +11,7 @@
   <h2 id="atuacao">Atuação em imóveis de altíssimo padrão {{ site.cidade.em }}</h2>
   {% for fato in site.contexto_fonte[2:] %}<p>{{ fato }}</p>{% endfor %}
   <p>{{ site.entidade_central.descricao }}</p>
+  <p>{{ site.intencao_central }} Cada ficha traz fotos, área, suítes e vagas, e o preço por m² comparado ao do bairro quando o preço é divulgado. Dados técnicos do edifício, como acústica, blindagem e gerador, aparecem só quando há documento.</p>
   <p>A carteira tem poucos imóveis por vez. Quando um imóvel sai, a ficha informa que ele não está mais disponível e indica imóveis parecidos.</p>
 </section>
 
@@ -40,4 +41,6 @@
     {% for b in bairros %}<li><a href="{{ b.path }}">Preço do m² e imóveis {{ b.em }}</a></li>{% endfor %}
   </ul>
 </section>
+
+{{ m.perguntas(faq, "perguntas-frequentes", "Perguntas frequentes") }}
 {% endblock %}

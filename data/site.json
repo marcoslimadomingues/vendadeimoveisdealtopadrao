@@ -58,6 +58,7 @@
     "nome": "Imóveis de Alto Padrão em Fortaleza",
     "descricao": "Coberturas, apartamentos à beira-mar e casas em condomínio acima de R$ 3 milhões nos bairros Mucuripe, Meireles, Cocó, Aldeota e Guararapes, em Fortaleza, Ceará."
   },
+  "guias_home": ["preco-m2-por-bairro-fortaleza", "itbi-fortaleza-imoveis-alto-padrao", "isolamento-acustico-blindagem-gerador-imoveis-luxo"],
   "intencao_central": "Comprar, avaliar e investir em imóveis de alto padrão em Fortaleza com base em dados verificáveis de preço por m², tributos e especificação técnica.",
   "contexto_fonte": [
     "A Alto Padrão Imóveis é uma imobiliária de Fortaleza dedicada a imóveis acima de R$ 3 milhões: coberturas, apartamentos à beira-mar e casas em condomínio.",
