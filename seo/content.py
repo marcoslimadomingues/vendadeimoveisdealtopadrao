@@ -224,6 +224,13 @@ class Repo:
                         erros.append(f"imóvel {i['slug']}: foto '{f['src']}' não existe em static/")
                     if not f.get("alt") or not f.get("w") or not f.get("h"):
                         erros.append(f"imóvel {i['slug']}: foto '{f['src']}' sem alt, w ou h")
+                an = i.get("anunciante")
+                if an is not None:
+                    if an.get("tipo") not in ("proprietario", "corretor") or not re.fullmatch(r"55\d{10,11}", str(an.get("whatsapp", ""))):
+                        erros.append(f"imóvel {i['slug']}: anunciante exige tipo (proprietario ou corretor) e "
+                                     "whatsapp só com números, começando por 55 e com DDD")
+                    elif an["tipo"] == "corretor" and not (an.get("nome") and an.get("creci")):
+                        erros.append(f"imóvel {i['slug']}: anúncio com contato de corretor exige nome e creci do corretor")
                 caps = i.get("capitulos")
                 if caps and (len(caps) != len(i.get("paragrafos", [])) or not 2 <= len(caps) <= 8
                              or any(not c.get("titulo") or c.get("foto") not in range(len(fotos)) for c in caps)):
@@ -401,6 +408,9 @@ class Repo:
         presente e vazio (null/0) quer dizer "não paga condomínio"; ausente quer dizer "não informado".
         """
         b = self.bairros[i["bairro"]]
+        an = i.get("anunciante")
+        if an:
+            an["rotulo"] = "proprietário" if an["tipo"] == "proprietario" else "corretor"
         i.setdefault("videos", [])
         i.setdefault("amenidades", [])
         i.setdefault("especificacoes", [])
@@ -444,7 +454,9 @@ class Repo:
             faq_preco.append({
                 "grupo": "Preço e custos",
                 "q": f"Qual o preço d{ref}?",
-                "a": (f"Sob consulta. Fale com a {s['nome']} pelo WhatsApp ou telefone {s['telefone']} para receber "
+                "a": ((f"Sob consulta. Fale direto com o {i['anunciante']['rotulo']} pelo WhatsApp deste anúncio para receber "
+                       if i.get("anunciante") else
+                       f"Sob consulta. Fale com a {s['nome']} pelo WhatsApp ou telefone {s['telefone']} para receber ") +
                       f"o valor e as condições. Para referência, o m² médio {b['de']} foi de {brl(b['preco_m2'])} "
                       f"em {self.sinduscon['ref_txt']}, segundo o Sinduscon-CE."),
             })
@@ -710,8 +722,9 @@ class Repo:
              "a": f"Na {e['rua']}, bairro {e['bairro']}, {e['cidade']} – {e['uf']}, CEP {e['cep']}. Atendimento {s['horario_texto'].lower()}."},
             {"home": True, "q": f"Como a {s['nome']} ajuda a vender meu imóvel?",
              "a": ("Somos uma plataforma de venda de imóveis de alto padrão: publicamos o anúncio e trabalhamos para ele "
-                   "ser encontrado no Google e nas respostas das inteligências artificiais, como o ChatGPT. Para anunciar "
-                   f"o seu, fale pelo WhatsApp {s['telefone']}.")},
+                   "ser encontrado no Google e nas respostas das inteligências artificiais, como o ChatGPT. Os interessados "
+                   "falam direto com você ou com o corretor que você escolher. Para anunciar o seu, fale pelo WhatsApp "
+                   f"{s['telefone']}.")},
             {"home": True, "q": f"Quais imóveis estão à venda na {s['nome']}?",
              "a": f"Imóveis acima de {s['limiar_texto']}: {carteira}"},
             {"q": f"Qual bairro {cid['de']} tem o m² mais caro?",

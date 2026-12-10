@@ -1,6 +1,12 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
 {% set contato_msg = ('Tenho um imóvel parecido com o ' ~ imovel.codigo ~ ' (' ~ imovel.titulo ~ ') e quero anunciar o meu.') if imovel.encerrado else ('Tenho interesse no imóvel ' ~ imovel.codigo ~ ' (' ~ imovel.titulo ~ ').') %}
+{% set an = imovel.anunciante if not imovel.encerrado else none %}
+{% if an %}
+{% set contato_zap = an.whatsapp %}
+{% set contato_tel = '+' ~ an.whatsapp %}
+{% set contato_msg = 'Olá! Vi o seu imóvel ' ~ imovel.codigo ~ ' (' ~ imovel.titulo ~ ') na ' ~ site.nome ~ ' e tenho interesse.' %}
+{% endif %}
 {% block og_type %}article{% endblock %}
 {% block og_image %}{{ imovel.imagem|og_png }}{% endblock %}
 {% block conteudo %}
@@ -180,6 +186,15 @@
       <li><a class="botao" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Tenho um imóvel parecido com o ' ~ i.codigo ~ ' e quero anunciar o meu.')|urlencode }}">Anunciar meu imóvel no WhatsApp</a></li>
       <li><a class="botao botao--sec" href="tel:{{ site.telefone_link }}">{{ site.telefone|tel }}</a></li>
       <li><!--email_off--><a class="botao botao--sec" href="mailto:{{ site.email }}?subject={{ ('Quero anunciar um imóvel parecido com ' ~ i.codigo)|urlencode }}">E-mail</a><!--/email_off--></li>
+    </ul>
+  </aside>
+  {% elif an %}
+  <aside class="contato" aria-labelledby="contato">
+    <h2 id="contato">Fale direto com o {{ an.rotulo }}</h2>
+    <p>O contato de {{ i.referencia }} é feito com o {{ an.rotulo }}{% if an.nome %}, {{ an.nome }}{% endif %}{% if an.tipo == 'corretor' %} ({{ an.creci }}){% endif %}. A {{ site.nome }} é a plataforma que publica o anúncio.</p>
+    <ul class="acoes">
+      <li><a class="botao" href="https://wa.me/{{ an.whatsapp }}?text={{ contato_msg|urlencode }}">WhatsApp do {{ an.rotulo }}</a></li>
+      <li><a class="botao botao--sec" href="tel:+{{ an.whatsapp }}">Ligar</a></li>
     </ul>
   </aside>
   {% else %}

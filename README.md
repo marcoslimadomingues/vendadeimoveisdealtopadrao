@@ -176,6 +176,18 @@ descritivo e sem EXIF/GPS, e devolve a lista `galeria` (a primeira foto é a cap
 `galeria_nota` explica o que falta (ex.: fotos internas sob consulta). Na home, os imóveis com foto vêm logo
 abaixo do título, antes de qualquer texto.
 
+### Contato de cada imóvel
+
+No `data/imoveis.json`, `anunciante` leva o interessado direto a quem anuncia (botão da ficha e barra do celular):
+
+```json
+"anunciante": {"tipo": "proprietario", "whatsapp": "5585999990000"}
+"anunciante": {"tipo": "corretor", "whatsapp": "5585999990000", "nome": "Nome do corretor", "creci": "CRECI-CE 00000-F"}
+```
+
+Contato de corretor exige nome e CRECI dele. Só cadastre o número com autorização por escrito: o site e o
+repositório são públicos. Sem `anunciante`, a ficha usa o WhatsApp da plataforma.
+
 ### Radar de lançamentos (semanal)
 
 `data/radar.json` tem uma edição por semana em `/radar/<AAAA-MM-DD>/`, com índice em `/radar/` e item no menu.

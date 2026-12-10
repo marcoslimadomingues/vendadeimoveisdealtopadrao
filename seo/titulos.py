@@ -57,6 +57,10 @@ def _titulo_link(href: str, texto: str, titulos: dict[str, str], site: dict) -> 
         return ANCORAS.get(href, f"Ir para a seção: {texto}")
     if href.startswith("mailto:"):
         return f"Enviar e-mail para a {site['nome']}"  # sem o endereço: proxies reescrevem e-mails até em atributos
+    if href.startswith("tel:") and href != f"tel:{site['telefone_link']}":
+        return "Ligar para quem anuncia o imóvel"
+    if "wa.me/" in href and f"wa.me/{site['whatsapp']}" not in href:
+        return "Conversar com quem anuncia o imóvel pelo WhatsApp"
     if href.startswith("tel:"):
         return f"Ligar para a {site['nome']}: {site['telefone']}"
     if "wa.me/" in href:

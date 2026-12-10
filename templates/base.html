@@ -119,8 +119,8 @@
 </footer>
 
 <nav class="barra-contato" aria-label="Contato rápido">
-  <a class="barra-contato__botao" href="https://wa.me/{{ site.whatsapp }}?text={{ (contato_msg|default('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de mais informações.'))|urlencode }}">WhatsApp</a>
-  <a class="barra-contato__botao barra-contato__botao--sec" href="tel:{{ site.telefone_link }}">Ligar</a>
+  <a class="barra-contato__botao" href="https://wa.me/{{ contato_zap|default(site.whatsapp) }}?text={{ (contato_msg|default('Olá! Vim pelo site da ' ~ site.nome ~ ' e gostaria de mais informações.'))|urlencode }}">WhatsApp</a>
+  <a class="barra-contato__botao barra-contato__botao--sec" href="tel:{{ contato_tel|default(site.telefone_link) }}">Ligar</a>
 </nav>
 </body>
 </html>

@@ -313,8 +313,6 @@ class Graph:
             "businessFunction": "http://purl.org/goodrelations/v1#Sell",
             "validFrom": i["data_publicacao"],
             "itemOffered": self.ref(path, "imovel"),
-            "seller": self.org,
-            "offeredBy": self.org,
         }
 
         extra = {

@@ -24,7 +24,11 @@
   <ul class="lista-fatos">
     <li><strong>O que anunciamos:</strong> poucos imóveis por vez, cada um com ficha própria de fotos, área, suítes e vagas.</li>
     <li><strong>Onde:</strong> {% for b in bairros %}<a href="{{ b.path }}">{{ b.nome }}</a>{% if loop.revindex == 2 %} e {% elif not loop.last %}, {% endif %}{% endfor %}.</li>
+    {% if imoveis and imoveis|selectattr("anunciante", "defined")|list|length == imoveis|length %}
+    <li><strong>Contato:</strong> direto com o proprietário do imóvel ou o corretor que ele escolheu, pelo WhatsApp de cada anúncio.</li>
+    {% else %}
     <li><strong>Contato:</strong> fale pelo WhatsApp para saber mais sobre o imóvel.</li>
+    {% endif %}
   </ul>
 </section>
 
