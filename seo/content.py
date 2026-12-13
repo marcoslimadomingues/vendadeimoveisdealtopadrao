@@ -231,6 +231,9 @@ class Repo:
                                      "whatsapp só com números, começando por 55 e com DDD")
                     elif an["tipo"] == "corretor" and not (an.get("nome") and an.get("creci")):
                         erros.append(f"imóvel {i['slug']}: anúncio com contato de corretor exige nome e creci do corretor")
+                for campo in ("a_venda_desde", "disponivel_confirmado_em"):
+                    if i.get(campo) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(i[campo])):
+                        erros.append(f"imóvel {i['slug']}: {campo} deve ser uma data AAAA-MM-DD")
                 caps = i.get("capitulos")
                 if caps and (len(caps) != len(i.get("paragrafos", [])) or not 2 <= len(caps) <= 8
                              or any(not c.get("titulo") or c.get("foto") not in range(len(fotos)) for c in caps)):
@@ -425,6 +428,9 @@ class Repo:
         i.setdefault("iptu_anual", None)
         i["preco_m2"] = round(i["preco"] / i["area_privativa"]) if i["preco"] else None
         i["dif_bairro_pct"] = round((i["preco_m2"] / b["preco_m2"] - 1) * 100, 1) if i["preco_m2"] else None
+        aliquotas = self.site["itbi"]
+        i["itbi_estimado"] = round(i["preco"] * aliquotas["aliquota"]) if i["preco"] else None
+        i["itbi_antecipado"] = round(i["preco"] * aliquotas["aliquota_antecipada"]) if i["preco"] else None
         i["iptu_mensal"] = round(i["iptu_anual"] / 12) if i["iptu_anual"] else None
         i["condominio_informado"] = "condominio_mensal" in i
         custos = [

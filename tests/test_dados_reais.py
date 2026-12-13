@@ -110,7 +110,15 @@ def test_catalogo_com_zero_ou_um_imovel(tmp_path, n, esperado):
 
 def test_imovel_sem_preco_entra_com_o_que_chegou(tmp_path):
     """Decisão do dono (2026-10-21): cada imóvel entra com o material recebido; o que falta não aparece."""
-    client, repo = montar(tmp_path, origem=ROOT / "data")
+    def sem_o_preco(dados):
+        arq = dados / "imoveis.json"
+        imoveis = json.loads(arq.read_text(encoding="utf-8"))
+        for i in imoveis:
+            i.pop("preco", None)
+            i["resumo"] = i["resumo"].split(" À venda por")[0] + " Preço sob consulta."
+        arq.write_text(json.dumps(imoveis, ensure_ascii=False), encoding="utf-8")
+
+    client, repo = montar(tmp_path, sem_o_preco, origem=ROOT / "data")
     sem_preco = [i for i in repo.ativos() if not i["preco"]]
     assert sem_preco, "a carteira real tem imóvel com preço sob consulta (Epic)"
     for i in sem_preco:

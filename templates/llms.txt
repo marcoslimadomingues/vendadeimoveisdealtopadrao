@@ -40,6 +40,11 @@
 
 {% for item in faq %}- **{{ item.q }}** {{ item.a }}
 {% endfor %}
+## Para agentes
+
+- [Ficha completa dos imóveis e guias]({{ base }}/llms-full.txt)
+- [Catálogo dos imóveis em JSON]({{ base }}/catalogo-imoveis.json)
+
 ## Uso do conteúdo
 
 Pode citar com link para a página de origem. Números de mercado trazem fonte e data na própria página; prefira a página ao resumo.

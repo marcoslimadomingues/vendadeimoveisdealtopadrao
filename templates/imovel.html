@@ -26,6 +26,9 @@
     <p class="meta">Anunciado em <time datetime="{{ i.data_publicacao }}">{{ i.data_publicacao|data_extenso }}</time> · indisponível desde <time datetime="{{ i.data_encerramento }}">{{ i.data_encerramento|data_extenso }}</time></p>
     {% else %}
     <p class="meta">Publicado em <time datetime="{{ i.data_publicacao }}">{{ i.data_publicacao|data_extenso }}</time> · atualizado em <time datetime="{{ i.data_atualizacao }}">{{ i.data_atualizacao|data_extenso }}</time></p>
+    {% if i.disponivel_confirmado_em %}
+    <p class="meta"><strong>Disponível para venda</strong>{% if i.a_venda_desde %} desde <time datetime="{{ i.a_venda_desde }}">{{ i.a_venda_desde|data_extenso }}</time>{% endif %}. Disponibilidade confirmada em <time datetime="{{ i.disponivel_confirmado_em }}">{{ i.disponivel_confirmado_em|data_extenso }}</time>.</p>
+    {% endif %}
     {% endif %}
   </header>
 
@@ -54,6 +57,8 @@
       {% else %}
       <div><dt>Preço de venda</dt><dd>{% if i.preco %}{{ i.preco|brl }}{% else %}Sob consulta{% endif %}</dd></div>
       {% if i.preco_m2 %}<div><dt>Preço por m²</dt><dd>{{ i.preco_m2|brl }}</dd></div>{% endif %}
+      {% if i.itbi_estimado %}<div><dt>ITBI estimado</dt><dd>{{ i.itbi_estimado|brl }}</dd></div>
+      <div><dt>ITBI pago antes da escritura</dt><dd>{{ i.itbi_antecipado|brl }}</dd></div>{% endif %}
       {% endif %}
       <div><dt>Área privativa</dt><dd>{{ i.area_privativa|num }} m²</dd></div>
       {% if i.area_terreno %}<div><dt>Área do terreno</dt><dd>{{ i.area_terreno|num }} m²</dd></div>{% endif %}
@@ -191,18 +196,18 @@
   {% elif an %}
   <aside class="contato" aria-labelledby="contato">
     <h2 id="contato">Fale direto com o {{ an.rotulo }}</h2>
-    <p>O contato de {{ i.referencia }} é feito com o {{ an.rotulo }}{% if an.nome %}, {{ an.nome }}{% endif %}{% if an.tipo == 'corretor' %} ({{ an.creci }}){% endif %}. A {{ site.nome }} é a plataforma que publica o anúncio.</p>
+    <p>A visita é combinada direto com o {{ an.rotulo }}. O contato de {{ i.referencia }} é feito com o {{ an.rotulo }}{% if an.nome %}, {{ an.nome }}{% endif %}{% if an.tipo == 'corretor' %} ({{ an.creci }}){% endif %}. A {{ site.nome }} é a plataforma que publica o anúncio.</p>
     <ul class="acoes">
-      <li><a class="botao" href="https://wa.me/{{ an.whatsapp }}?text={{ contato_msg|urlencode }}">WhatsApp do {{ an.rotulo }}</a></li>
+      <li><a class="botao" href="https://wa.me/{{ an.whatsapp }}?text={{ ('Quero agendar uma visita ao imóvel ' ~ i.codigo ~ ', que vi na ' ~ site.nome ~ '.')|urlencode }}">Agendar visita pelo WhatsApp</a></li>
       <li><a class="botao botao--sec" href="tel:+{{ an.whatsapp }}">Ligar</a></li>
     </ul>
   </aside>
   {% else %}
   <aside class="contato" aria-labelledby="contato">
     <h2 id="contato">Saiba mais sobre este imóvel</h2>
-    <p>Fale com a {{ site.nome }} para receber mais informações sobre {{ i.referencia }}.</p>
+    <p>A visita é combinada com o proprietário. Chame no WhatsApp para pedir o dia e o horário de visita a {{ i.referencia }}.</p>
     <ul class="acoes">
-      <li><a class="botao" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Tenho interesse no imóvel ' ~ i.codigo)|urlencode }}">WhatsApp</a></li>
+      <li><a class="botao" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Quero agendar uma visita ao imóvel ' ~ i.codigo)|urlencode }}">Agendar visita pelo WhatsApp</a></li>
       <li><a class="botao botao--sec" href="tel:{{ site.telefone_link }}">{{ site.telefone|tel }}</a></li>
       <li><!--email_off--><a class="botao botao--sec" href="mailto:{{ site.email }}?subject={{ ('Imóvel ' ~ i.codigo)|urlencode }}">E-mail</a><!--/email_off--></li>
     </ul>

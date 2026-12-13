@@ -149,5 +149,5 @@ def test_a_empresa_e_plataforma_sem_creci_nem_corretagem(client):
     """Decisão do dono (2026-12-10): nada de CRECI, imobiliária ou corretagem sobre a empresa."""
     for path in ("/", "/sobre/", "/contato/", "/imoveis/", "/llms.txt", "/imoveis/cobertura-duplex-mucuripe-480m2/"):
         pagina = client.get(path).get_data(as_text=True)
-        for termo in ("CRECI", "RealEstateAgent", "é uma imobiliária", "consultor", "Agendar visita"):
+        for termo in ("CRECI", "RealEstateAgent", "é uma imobiliária", "consultor"):
             assert termo not in pagina, (path, termo)

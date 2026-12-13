@@ -54,7 +54,7 @@ def exportar(saida: Path) -> list[str]:
         destino.write_bytes(resp.data)
         gerados.append(path)
 
-    for arquivo in ("robots.txt", "sitemap.xml", "llms.txt"):
+    for arquivo in ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "catalogo-imoveis.json"):
         (saida / arquivo).write_bytes(client.get(f"/{arquivo}").data)
 
     resp_404 = client.get("/__pagina-inexistente__/")

@@ -9,6 +9,7 @@ Produção:  waitress-serve --port=8000 --call app:create_app
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 from datetime import date
@@ -17,6 +18,7 @@ from urllib.parse import urlparse
 
 from flask import Flask, Response, abort, g, render_template, request, send_from_directory
 
+from seo.catalogo import catalogo_imoveis
 from seo.bots import BotLogger, client_ip
 from seo.content import Repo
 from seo.efeitos import mascarar_titulos, webp_srcset
@@ -251,6 +253,20 @@ def create_app(data_dir: str | Path | None = None, bot_log: str | Path | None = 
                                         encerrados=repo.encerrados(),
                                         artigos=repo.artigos_recentes(), faq=repo.faq_institucional()),
                         mimetype="text/plain")
+
+    @app.get("/llms-full.txt")
+    def llms_full():
+        """llms.txt com a ficha completa de cada imóvel e o resumo dos guias."""
+        return Response(render_template("llms-full.txt", paginas=repo.paginas_indexaveis(), pilares=repo.pilares.values(),
+                                        bairros=repo.bairros_por_m2(), imoveis=repo.ativos(),
+                                        encerrados=repo.encerrados(),
+                                        artigos=repo.artigos_recentes(), faq=repo.faq_institucional()),
+                        mimetype="text/plain")
+
+    @app.get("/catalogo-imoveis.json")
+    def catalogo():
+        dados = catalogo_imoveis(repo, base)
+        return Response(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", mimetype="application/json")
 
     # raiz/: arquivos de verificação de buscadores (ex.: BingSiteAuth.xml), servidos como estão
     for arq in sorted((ROOT / "raiz").glob("*")):

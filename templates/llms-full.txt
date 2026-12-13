@@ -1,0 +1,32 @@
+{% include "llms.txt" %}
+
+# Fichas completas dos imóveis
+{% for i in imoveis %}
+## {{ i.titulo }} ({{ i.codigo }})
+
+URL: {{ base }}{{ i.path }}
+{{ i.resumo }}
+{% if i.disponivel_confirmado_em %}Disponibilidade confirmada em {{ i.disponivel_confirmado_em|data_extenso }}.
+{% endif %}
+- Preço: {% if i.preco %}{{ i.preco|brl }} ({{ i.preco_m2|brl }}/m²){% else %}sob consulta{% endif %}
+{% if i.itbi_estimado %}- ITBI estimado: {{ i.itbi_estimado|brl }}; pago antes da escritura: {{ i.itbi_antecipado|brl }}
+{% endif %}{% for rotulo, valor in i.custos %}- {{ rotulo }} (por mês): {{ valor|brl }}
+{% endfor %}- Área privativa: {{ i.area_privativa|num }} m² · suítes: {{ i.suites }} · vagas: {{ i.vagas }}
+
+{% for p in i.paragrafos %}{{ p }}
+{% endfor %}
+{% for g in i.especificacoes %}### {{ g.grupo }}
+{% for item, valor in g.itens %}- {{ item }}: {{ valor }}
+{% endfor %}{% endfor %}
+### Perguntas sobre o imóvel
+{% for q in i.faq %}- **{{ q.q }}** {{ q.a }}
+{% endfor %}{% endfor %}
+# Guias: resumo e perguntas
+{% for a in artigos %}
+## {{ a.titulo }}
+
+URL: {{ base }}{{ a.path }}
+{% if a.resumo is string %}{{ a.resumo|striptags }}{% else %}{% for r in a.resumo %}- {{ r|striptags }}
+{% endfor %}{% endif %}
+{% for q in a.faq %}- **{{ q.q }}** {{ q.a|striptags }}
+{% endfor %}{% endfor %}
