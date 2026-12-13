@@ -440,6 +440,9 @@ class Repo:
         ]
         i["custos"] = [(rotulo, valor) for rotulo, valor in custos if valor]
         i["custo_mensal"] = sum(valor for _, valor in i["custos"]) or None
+        # no ano vale o IPTU informado: o mensal arredondado × 12 daria outro número
+        i["custo_anual"] = (12 * ((i.get("condominio_mensal") or 0) + (i.get("taxa_associacao_mensal") or 0))
+                            + (i["iptu_anual"] or 0)) or None
 
         ref = i["referencia"]
         s, cid, itbi_cfg = self.site, self.site["cidade"], self.site["itbi"]

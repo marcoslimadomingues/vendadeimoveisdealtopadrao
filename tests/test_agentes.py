@@ -36,3 +36,12 @@ def test_catalogo_e_llms_full_batem_com_a_ficha(ctx):
             for valor in (brl(i["preco"]), brl(i["itbi_estimado"]), brl(i["itbi_antecipado"])):
                 assert valor in ficha and valor in completo, valor
     assert "/llms-full.txt" in client.get("/llms.txt").get_data(as_text=True)
+
+
+def test_total_anual_usa_o_iptu_informado(ctx):
+    client, repo = ctx
+    for i in repo.ativos():
+        if i["iptu_anual"]:
+            ficha = client.get(i["path"]).get_data(as_text=True)
+            tabela = ficha.split('id="custos"')[1].split("</table>")[0]
+            assert f">{brl(i['iptu_anual'])}</td>" in tabela and f">{brl(i['custo_anual'])}</td>" in tabela

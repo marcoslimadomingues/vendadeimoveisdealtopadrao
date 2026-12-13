@@ -142,10 +142,10 @@
       <caption>Custos fixos d{{ i.referencia }}</caption>
       <thead><tr><th scope="col">Item</th><th scope="col">Valor mensal</th><th scope="col">Valor anual</th></tr></thead>
       <tbody>
-        {% for rotulo, valor in i.custos %}<tr><th scope="row">{{ rotulo }}</th><td>{{ valor|brl }}</td><td>{{ (valor * 12)|brl }}</td></tr>{% endfor %}
+        {% for rotulo, valor in i.custos %}<tr><th scope="row">{{ rotulo }}</th><td>{{ valor|brl }}</td><td>{{ (i.iptu_anual if rotulo == 'IPTU mensalizado' else valor * 12)|brl }}</td></tr>{% endfor %}
         {% if i.condominio_informado and not i.condominio_mensal %}<tr><th scope="row">Condomínio</th><td>Não se aplica</td><td>Não se aplica</td></tr>{% endif %}
       </tbody>
-      <tfoot><tr><th scope="row">Total</th><td>{{ i.custo_mensal|brl }}</td><td>{{ (i.custo_mensal * 12)|brl }}</td></tr></tfoot>
+      <tfoot><tr><th scope="row">Total</th><td>{{ i.custo_mensal|brl }}</td><td>{{ i.custo_anual|brl }}</td></tr></tfoot>
     </table>
     </div>
   </section>
