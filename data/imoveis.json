@@ -17,6 +17,8 @@
     "data_publicacao": "2026-10-21",
     "data_atualizacao": "2026-12-13",
     "preco": 5500000,
+    "condominio_mensal": 4500,
+    "iptu_anual": 25000,
     "a_venda_desde": "2026-10-01",
     "disponivel_confirmado_em": "2026-12-13",
     "galeria": [
