@@ -1,0 +1,11 @@
+{
+  "tipo": "blocos",
+  "titulo": "Radar da semana",
+  "subtitulo": "Fortaleza, 7 a 14 de dezembro de 2026",
+  "blocos": [
+    {"rotulo": "Studios no Tonino Lamborghini", "valor": "448", "unidade": "unidades de 25 a 40 m²", "atendido": true},
+    {"rotulo": "Selic mantida pelo Copom", "valor": "13,75%", "unidade": "ao ano"},
+    {"rotulo": "Votação da nova lei pretendida até", "valor": "22/12", "unidade": "Câmara Municipal"}
+  ],
+  "fonte": "Fonte: O Povo e Blog do Milton Figueiredo (9 e 12/12/2026)."
+}

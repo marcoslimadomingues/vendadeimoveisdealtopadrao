@@ -833,5 +833,101 @@
         "url": "https://gcmais.com.br/noticias/2026/11/26/fortaleza-vai-receber-empreendimento-assinado-pela-marca-tonino-lamborghini-com-104-metros-de-altura"
       }
     }
+  },
+  {
+    "slug": "2026-12-14",
+    "publicado": "2026-12-14",
+    "periodo": "7 a 14 de dezembro de 2026",
+    "titulo": "Nova lei de uso e ocupação do solo chega à Câmara de Fortaleza, e o Tonino Lamborghini é apresentado com 448 studios",
+    "resumo": "A Prefeitura de Fortaleza enviou à Câmara, em 8 de dezembro, o projeto que atualiza a Lei de Parcelamento, Uso e Ocupação do Solo, com pedido de urgência; o presidente da Câmara quer concluir a votação até 22 de dezembro. O Copom manteve a Selic em 13,75% ao ano pela segunda vez seguida. No Meireles, o Tonino Lamborghini Business Studios foi apresentado em 11 de dezembro, com 448 studios de 25 a 40 m² em 28 pavimentos.",
+    "nota_mercado": "Os números da lei vêm do projeto enviado à Câmara, segundo a imprensa, e podem mudar com as emendas. Para o m² por bairro, veja o guia <a href=\"/guias/preco-m2-por-bairro-fortaleza/\">preço do m² por bairro em Fortaleza</a>.",
+    "mercado": [
+      {
+        "fato": "Projeto de atualização da Lei de Parcelamento, Uso e Ocupação do Solo (LPUOS) enviado à Câmara Municipal em 8 de dezembro",
+        "numero": "Pedido de urgência · audiência pública em 11 de dezembro · votação pretendida até 22 de dezembro, junto com a LOA",
+        "fonte": [
+          "opovo-2026-12-09",
+          "dn-2026-12-09"
+        ]
+      },
+      {
+        "fato": "Regras previstas no projeto da LPUOS",
+        "numero": "Fator Verde: desconto de 5% a 15% na outorga onerosa · retrofit de prédios com mais de 10 anos no Centro: desconto de 20% · vagas mínimas nas centralidades: −30% (−50% a até 500 m de estações) para usos não residenciais · calçadas mínimas: 2 m (local), 3 m (coletora), 3,5 m (arterial), 4 m (centralidades)",
+        "fonte": "opovo-2026-12-09"
+      },
+      {
+        "fato": "Selic mantida pelo Copom na última reunião de 2026",
+        "numero": "13,75% ao ano · segunda manutenção consecutiva",
+        "fonte": "opovo-copom-2026-12-09"
+      }
+    ],
+    "lancamentos": [
+      {
+        "nome": "Tonino Lamborghini Business Studios Fortaleza",
+        "incorporadora": "Setai (Grupo GP) e GBM",
+        "local": "Meireles, Fortaleza",
+        "bairro": "meireles",
+        "tipo": "Studios com assinatura de marca",
+        "descricao": "Apresentado em 11 de dezembro, com 448 studios de 25 a 40 m² em 28 pavimentos, na esquina da Avenida Senador Virgílio Távora com a Rua Ana Bilhar, e mais de 100 m de altura. O VGV supera R$ 300 milhões, segundo as empresas.",
+        "status": "Apresentado ao mercado em 11 de dezembro. As matérias não trazem preço por unidade, início de vendas nem prazo de obra.",
+        "fonte": [
+          "blogmilton-2026-12-12",
+          "portalin-2026-12-11"
+        ]
+      },
+      {
+        "nome": "Ocean Garden Cumbuco Beach Houses",
+        "incorporadora": "Grupo Diagonal",
+        "local": "Cumbuco, Caucaia",
+        "tipo": "Casas de praia",
+        "descricao": "Complexo de casas de alto padrão no Cumbuco que, segundo o grupo, une exclusividade residencial, turismo esportivo e experiências à beira-mar. No mesmo anúncio, o grupo cita a Q Tower, na Avenida Beira-Mar.",
+        "status": "Em preparação, segundo a empresa. A matéria não traz preço, data de lançamento nem etapa de obra.",
+        "fonte": "portalin-2026-12-09"
+      }
+    ],
+    "fontes": {
+      "opovo-2026-12-09": {
+        "veiculo": "O Povo",
+        "titulo": "Nova LUOS muda regras para construir em Fortaleza",
+        "publicado": "2026-12-09",
+        "dados": "regras do projeto enviado à Câmara, segundo a reportagem",
+        "url": "https://www.opovo.com.br/noticias/politica/2026/12/09/nova-luos-muda-regras-para-construir-em-fortaleza.html"
+      },
+      "dn-2026-12-09": {
+        "veiculo": "Diário do Nordeste",
+        "titulo": "Projeto que define regras para uso e ocupação do solo em Fortaleza chega à Câmara Municipal",
+        "publicado": "2026-12-09",
+        "dados": "chegada do projeto à Câmara em 8 de dezembro, com pedido de urgência",
+        "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/projeto-que-define-regras-para-uso-e-ocupacao-do-solo-em-fortaleza-chega-a-camara-municipal-1.3810698"
+      },
+      "opovo-copom-2026-12-09": {
+        "veiculo": "O Povo",
+        "titulo": "Copom mantém Selic em 13,75% pela segunda vez consecutiva",
+        "publicado": "2026-12-09",
+        "dados": "decisão do Copom",
+        "url": "https://opovo.com.br/noticias/economia/2026/12/09/copom-mantem-selic-em-1375-pela-segunda-vez-consecutiva.html"
+      },
+      "blogmilton-2026-12-12": {
+        "veiculo": "Blog do Milton Figueiredo",
+        "titulo": "Setai estreia em Fortaleza com projeto de R$ 300 milhões em vendas estimadas e assinatura Tonino Lamborghini",
+        "publicado": "2026-12-12",
+        "dados": "apresentação de 11 de dezembro; números das incorporadoras",
+        "url": "https://blogdomiltonfigueiredo.com.br/noticias/geral/setai-estreia-em-fortaleza-com-projeto-de-r-300-milhoes-em-vendas-estimadas-e-assinatura-tonino-lamborghini/"
+      },
+      "portalin-2026-12-11": {
+        "veiculo": "Portal IN",
+        "titulo": "Fortaleza vai ganhar superedifício de alto padrão com a assinatura Tonino Lamborghini no Meireles",
+        "publicado": "2026-12-11",
+        "dados": "declarações das incorporadoras",
+        "url": "https://www.portalin.com.br/in-estate/fortaleza-vai-ganhar-superedificio-de-alto-padrao-com-a-assinatura-tonino-lamborghini-no-meireles/"
+      },
+      "portalin-2026-12-09": {
+        "veiculo": "Portal IN",
+        "titulo": "Construtora lança a Diagonal Inc. e prepara empreendimentos de altíssimo padrão no Ceará",
+        "publicado": "2026-12-09",
+        "dados": "anúncio do grupo; a matéria traz principalmente a fala da empresa",
+        "url": "https://www.portalin.com.br/in-estate/construtora-lanca-a-diagonal-inc-e-prepara-empreendimentos-de-altissimo-padrao-no-ceara/"
+      }
+    }
   }
 ]
